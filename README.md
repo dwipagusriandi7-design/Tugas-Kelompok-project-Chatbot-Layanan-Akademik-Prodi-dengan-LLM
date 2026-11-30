@@ -136,6 +136,53 @@ file `.csv` bisa dibuka di Excel.
 Threshold (`FAQ_THRESHOLD`, `DOC_THRESHOLD`, `EXTRACTIVE_THRESHOLD`, `FAQ_MIN_COVERAGE`) adalah nilai awal.
 Kalibrasi dengan data prodi asli sebelum dilaporkan sebagai hasil akhir.
 
+Uji tambahan (set independen, 34 pertanyaan) untuk evaluasi Modul 7:
+```powershell
+python tests/run_eval.py --demo --questions demo/eval_questions_heldout.json --out docs/hasil_uji/uji_tambahan.md --csv docs/hasil_uji/uji_tambahan.csv
+python tests/run_eval.py --demo --with-llm --jeda 1 --questions demo/eval_questions_heldout.json --out docs/hasil_uji/uji_tambahan_llm.md --csv docs/hasil_uji/uji_tambahan_llm.csv
+```
+`demo/eval_questions_heldout.json` disusun setelah ambang ditetapkan dan **tidak boleh dipakai untuk menyetel ambang**. Bila dipakai menyetel, set ini menjadi in-sample dan perlu diganti dengan set baru.
+```powershell
+$env:KB_MODE="demo"
+python -m uvicorn backend.main:app --reload
+```
+**Mode asli** (data resmi di `data/`): jalankan tanpa baris `KB_MODE`.
+
+Server: `http://127.0.0.1:8000`, dokumentasi API: `http://127.0.0.1:8000/docs`, status: `/api/health`
+(menampilkan `kb_mode`, jumlah FAQ dan chunk). Respons `/api/chat` memuat `route` (faq / rag / extractive / clarify / refused) dan `score`.
+Tanpa `GEMINI_API_KEY`, FAQ tetap berfungsi dan jalur RAG menampilkan kutipan dokumen.
+
+Frontend, di terminal kedua:
+```powershell
+python -m http.server 5500 --directory frontend
+```
+Buka `http://127.0.0.1:5500`. Skenario demonstrasi: `docs/DEMO_SCRIPT.md`.
+
+## Mengisi knowledge base asli
+Baca `docs/KB_GUIDE.md`. Ringkasnya: FAQ terverifikasi di `data/faq.json`, dokumen resmi di `data/dokumen/`.
+Indeks dibangun otomatis saat server start (tidak ada file indeks yang perlu di-commit). Cek isi KB:
+```powershell
+python -m backend.ingest
+```
+
+## Pengujian
+```powershell
+python -m pytest tests -q                  # uji pagar Modul 3 (tanpa API key)
+python tests/run_eval.py --demo            # tabel uji routing dengan data demo
+python tests/run_eval.py                   # data asli: isi data/eval_questions.json
+python tests/run_eval.py --demo --with-llm # termasuk panggilan Gemini (butuh API key)
+```
+Menyimpan hasil untuk laporan (Markdown dan CSV, UTF-8; folder dibuat otomatis):
+```powershell
+python tests/run_eval.py --demo --with-llm --jeda 1 --out docs/hasil_uji/uji_demo_llm.md --csv docs/hasil_uji/uji_demo_llm.csv
+python tests/run_eval.py --demo --out docs/hasil_uji/uji_demo_tanpa_llm.md   # tanpa API key
+```
+`--jeda 1` memberi jeda 1 detik antar panggilan Gemini agar tidak kena batas kuota. Bila satu pertanyaan error,
+proses tetap lanjut dan hasil lainnya tetap tersimpan. File `.md` memuat tanggal, model, ambang, tabel, dan cuplikan jawaban;
+file `.csv` bisa dibuka di Excel.
+Threshold (`FAQ_THRESHOLD`, `DOC_THRESHOLD`, `EXTRACTIVE_THRESHOLD`, `FAQ_MIN_COVERAGE`) adalah nilai awal.
+Kalibrasi dengan data prodi asli sebelum dilaporkan sebagai hasil akhir.
+
 ## Catatan keamanan dan kualitas
 - API key hanya disimpan di `.env`.
 - Jangan masukkan data pribadi mahasiswa atau data akademik terbatas ke knowledge base publik.

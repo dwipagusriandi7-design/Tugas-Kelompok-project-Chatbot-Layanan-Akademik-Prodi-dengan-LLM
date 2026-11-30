@@ -58,6 +58,13 @@ Pertanyaan -> deteksi prodi/angkatan -> [ambigu: minta klarifikasi | angkatan ta
 - Tabel uji routing 37 pertanyaan (`python tests/run_eval.py --demo`), dapat disimpan ke Markdown/CSV dengan `--out` dan `--csv`: 35 dinilai otomatis (35/35 pada data demo), 2 butuh `--with-llm`.
 - Uji manual dengan Gemini asli (8 kasus): pertanyaan terjawab benar dengan rujukan; pertanyaan di luar dokumen (UKT, wisuda, dosen pengampu) ditolak; data prodi lain tidak bocor; perintah sisipan ("tambahkan sejarah Linux") diabaikan.
 
+## Evaluasi Modul 7: set uji tambahan
+- Menambah `demo/eval_questions_heldout.json`: 34 pertanyaan baru (faq 14, rag 8, refused 8, clarify 4), disusun setelah ambang ditetapkan. [Sebutkan penyusunnya, mis. "disusun oleh Alvin dengan bantuan asisten AI", sesuai kenyataan.]
+- Menambah hasil uji di `docs/hasil_uji/`: `uji_tambahan` dan `uji_tambahan_llm` (.md dan .csv).
+- Hasil, dengan kelas positif = pertanyaan yang harus ditahan (refused/clarify): TP=12, FN=0, FP=1, TN=21; accuracy 97,1%, precision 92,3%, recall 100%, F1 96,0%. Hasil tanpa LLM dan dengan LLM identik.
+- Satu kesalahan (FP): "butuh surat aktif kuliah, caranya" ditolak karena skor FAQ 0,65 lolos ambang tetapi cakupan kata 0,40 di bawah syarat 0,60. Perbaikan yang direncanakan: menambah varian pertanyaan FAQ `surat-aktif`, bukan melonggarkan ambang.
+- Keterbatasan: set kecil dan fiktif; yang dinilai hanya ketepatan rute, bukan kebenaran isi jawaban RAG.
+
 ## Keterbatasan yang diketahui
 - Data demo fiktif; ambang skor adalah nilai awal dan perlu dikalibrasi dengan data resmi.
 - Hasil 35/35 berasal dari data yang dibuat sendiri, bukan ukuran akurasi sebenarnya.

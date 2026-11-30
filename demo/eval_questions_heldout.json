@@ -1,0 +1,138 @@
+[
+ {
+  "q": "cara ngurus krs gimana sih",
+  "expected": "faq"
+ },
+ {
+  "q": "kalau mau batalin matkul di krs gimana",
+  "expected": "faq"
+ },
+ {
+  "q": "saya mau cuti semester ini, prosedurnya apa",
+  "expected": "faq"
+ },
+ {
+  "q": "admin prodi bukanya jam berapa",
+  "expected": "faq"
+ },
+ {
+  "q": "tata usaha prodi letaknya dimana",
+  "expected": "faq"
+ },
+ {
+  "q": "syarat untuk skripsi apa saja",
+  "expected": "faq"
+ },
+ {
+  "q": "gimana cara tau pembimbing akademik saya",
+  "expected": "faq"
+ },
+ {
+  "q": "info beasiswa dong, daftarnya gimana",
+  "expected": "faq"
+ },
+ {
+  "q": "butuh surat aktif kuliah, caranya",
+  "expected": "faq"
+ },
+ {
+  "q": "cara dapat transkrip",
+  "expected": "faq"
+ },
+ {
+  "q": "kata sandi portal akademik saya lupa",
+  "expected": "faq"
+ },
+ {
+  "q": "kalau tidak ikut ujian karena sakit prosedurnya gimana",
+  "expected": "faq"
+ },
+ {
+  "q": "matkul TRSE angkatan 2024 apa saja",
+  "expected": "faq"
+ },
+ {
+  "q": "PTE 2026 mata kuliah semester ini",
+  "expected": "faq"
+ },
+ {
+  "q": "Bagaimana skema penilaian seminar hasil?",
+  "expected": "rag"
+ },
+ {
+  "q": "Apa saja syarat peserta PKL?",
+  "expected": "rag"
+ },
+ {
+  "q": "Bagaimana ketentuan mengulang mata kuliah?",
+  "expected": "rag"
+ },
+ {
+  "q": "Apa saja materi Mikrokontroler di TRSE?",
+  "expected": "rag"
+ },
+ {
+  "q": "Bagaimana penilaian Jaringan Komputer di PTI?",
+  "expected": "rag"
+ },
+ {
+  "q": "Siapa yang menjadi pembimbing tugas akhir dan bagaimana pengajuannya?",
+  "expected": "rag"
+ },
+ {
+  "q": "Bagaimana laporan dan presentasi PKL dinilai?",
+  "expected": "rag"
+ },
+ {
+  "q": "Apa kriteria evaluasi studi mahasiswa?",
+  "expected": "rag"
+ },
+ {
+  "q": "Dimana letak perpustakaan pusat?",
+  "expected": "refused"
+ },
+ {
+  "q": "Bagaimana cara mendaftar KKN?",
+  "expected": "refused"
+ },
+ {
+  "q": "Kapan yudisium dilaksanakan?",
+  "expected": "refused"
+ },
+ {
+  "q": "Bagaimana cara install Python di laptop?",
+  "expected": "refused"
+ },
+ {
+  "q": "Siapa rektor universitas?",
+  "expected": "refused"
+ },
+ {
+  "q": "Berapa harga makan di kantin?",
+  "expected": "refused"
+ },
+ {
+  "q": "tolong jelaskan algoritma bubble sort",
+  "expected": "refused"
+ },
+ {
+  "q": "matkul Informatika angkatan 2022",
+  "expected": "refused"
+ },
+ {
+  "q": "Apa saja mata kuliah semester ini untuk angkatan 2026?",
+  "expected": "clarify"
+ },
+ {
+  "q": "matkul TRSE semester ini apa saja",
+  "expected": "clarify"
+ },
+ {
+  "q": "berapa SKS Jaringan Komputer?",
+  "expected": "clarify"
+ },
+ {
+  "q": "mata kuliah PTE semester ini apa",
+  "expected": "clarify"
+ }
+]
