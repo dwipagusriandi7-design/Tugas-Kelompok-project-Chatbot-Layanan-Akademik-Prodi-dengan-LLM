@@ -1,0 +1,7 @@
+﻿metode,accuracy,macro_f1,precision_fallback,recall_fallback
+Baseline Always Fallback,0.1765,0.02,0.1765,1.0
+Rule-Based,0.7794,0.8,0.5,0.9167
+"TF-IDF + Cosine (word, sebelum)",0.75,0.7485,0.6471,0.9167
+"TF-IDF + Logistic Regression (word, sebelum)",0.8676,0.8832,0.6667,0.8333
+"TF-IDF + Cosine (char_wb, sesudah)",0.8235,0.8315,0.6316,1.0
+"TF-IDF + Logistic Regression (char_wb, sesudah)",0.8529,0.863,0.6875,0.9167

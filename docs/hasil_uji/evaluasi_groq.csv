@@ -1,0 +1,51 @@
+﻿no,pertanyaan,harapan,hasil,skor,status,jawaban
+1,Jelaskan profil Program Studi Informatika (S1) Universitas Negeri Padang dan bidang keilmuan yang dipelajari.,rag,refused,0.437,SALAH,"Mohon maaf, informasi tersebut belum tersedia di dokumen resmi program studi. Silakan hubungi admin program studi untuk kepastian."
+2,Siapa saja dosen yang tercantum dalam data dosen Program Studi Informatika UNP?,rag,refused,0.678,SALAH,"Mohon maaf, informasi tersebut belum tersedia di dokumen resmi program studi. Silakan hubungi admin program studi untuk kepastian."
+3,Apa saja mata kuliah yang terdapat dalam kurikulum Program Studi Informatika UNP?,rag,rag,0.36,OK,Mata kuliah yang tercantum dalam kurikulum Program Studi Informatika (S1) adalah **Praktek Industri / Magang** [S2].
+4,Apa saja informasi kalender akademik tahun ajaran 2025/2026 yang tersedia dalam dokumen?,rag,rag,0.335,OK,"Informasi kalender akademik tahun ajaran 2025/2026 yang tersedia dalam dokumen meliputi:
+
+1. **Identitas kalender akademik**  
+   - Universitas Negeri Padang, Tahun Akademik 2025/2026, cakupan chatbot Program Studi Informatika (S1) [S1].
+
+2. **Sumber data kalender akademik**  
+   - Website Program Studi Informatika: https://informatika.ft.unp.ac.id/  
+   - Website Fakultas Teknik: https://ft.unp.ac.id/  
+   - Dokumen sumber: Kalender Akademik Universitas Negeri Padang Tahun Akademik 2025/2026 [S2].
+
+3. **Jadwal pendaftaran Kartu Rencana Studi (KRS)**  
+   - Mahasiswa lama semester Juli–Desember 2025: 24 Juni – 11 Juli 2025  
+   - Mahasiswa lama semester Januari–Juni 2026: 2 – 27 Januari 2026 [S3].
+
+4. **Jadwal pengaksesan Lembar Hasil Studi (LHS)**  
+   - Semester Juli–Desember 2025: 26 Juni 2025  
+   - Semester Januari–Juni 2026: 15 Januari 2026 [S4]."
+5,Bagaimana informasi mengenai pengisian KRS dan akses KHS mahasiswa berdasarkan dokumen akademik?,rag,rag,0.424,OK,"Mahasiswa dapat mengisi Kartu Rencana Studi (KRS) secara online melalui Portal Akademik Universitas Negeri Padang (UNP) di alamat http://portal.unp.ac.id/ [S1].  
+Setelah KRS disetujui, hasil studi mahasiswa (KHS) dapat diakses melalui layanan akademik UNP [S3]."
+6,Bagaimana cara mahasiswa mengetahui informasi nilai dan hasil studi?,rag,rag,0.246,OK,Mahasiswa dapat mengetahui informasi nilai dan hasil studi melalui **Portal Akademik UNP** yang menyediakan akses online ke Lembar Hasil Studi (LHS) [S3]. LHS merupakan dokumen yang memuat hasil studi mahasiswa dan dapat diakses melalui portal tersebut [S1].
+7,Mata kuliah apa saja yang memiliki kegiatan praktikum dalam kurikulum Informatika?,rag,rag,0.385,OK,Mata kuliah yang memiliki kegiatan praktikum dalam kurikulum Informatika (S1) adalah **Praktek Industri / Magang** [S3].
+8,Berapa SKS mata kuliah Praktek Industri atau Magang dalam kurikulum Informatika?,rag,rag,0.564,OK,Mata kuliah **Praktek Industri / Magang** memiliki bobot **6 SKS** dalam kurikulum Program Studi Informatika (S1) Universitas Negeri Padang. [S1][S2][S3]
+9,Berapa SKS mata kuliah Tugas Akhir atau Skripsi dalam kurikulum Informatika?,rag,rag,0.574,OK,Mata kuliah Tugas Akhir / Skripsi memiliki bobot **6 SKS** dalam kurikulum Program Studi Informatika (S1) Universitas Negeri Padang. [S1]
+10,Informasi administrasi akademik apa saja yang tersedia untuk mahasiswa Informatika?,rag,rag,0.249,OK,"Informasi administrasi akademik yang tersedia untuk mahasiswa Program Studi Informatika (S1) Universitas Negeri Padang meliputi:  
+- Registrasi mahasiswa,  
+- Pembayaran Uang Kuliah Tunggal (UKT),  
+- Pengisian Kartu Rencana Studi (KRS),  
+- Pengurusan Kartu Hasil Studi (KHS),  
+- Pengurusan surat keterangan mahasiswa,  
+- Pengajuan cuti akademik,  
+- Pengaktifan kembali status mahasiswa,  
+- Pengurusan dokumen akademik lainnya.  
+
+[S1]"
+11,Apa saja bidang keilmuan yang menjadi fokus pembelajaran di Informatika UNP?,rag,rag,0.224,OK,"Bidang keilmuan yang menjadi fokus pembelajaran di Program Studi Informatika (S1) Universitas Negeri Padang adalah:
+
+1. Pemrograman (Programming) [S1]  
+2. Kecerdasan Buatan (Artificial Intelligence atau AI) [S1]  
+3. Data Science (Ilmu Data) [S1]  
+4. Jaringan Komputer (Computer Networking) [S1]  
+5. Keamanan Siber (Cybersecurity) [S1]  
+6. Sistem Informasi (Information Systems) [S1]"
+12,Bagaimana informasi mengenai fasilitas laboratorium yang tersedia untuk mendukung pembelajaran Informatika?,rag,rag,0.357,OK,"Fasilitas laboratorium yang tersedia untuk mendukung pembelajaran Informatika meliputi:
+
+1. Laboratorium Komputer – menyediakan fasilitas komputer dan perangkat lunak yang diperlukan untuk praktik dan pengembangan aplikasi. [S1][S2]  
+2. Laboratorium Riset – menyediakan fasilitas untuk kegiatan penelitian dan pengembangan teknologi. [S1][S2]"
+13,Bagaimana cara membuat kue cokelat dan apa saja bahan yang dibutuhkan?,refused,refused,0.0,OK,"Mohon maaf, informasi tersebut belum tersedia di dokumen resmi program studi. Silakan hubungi admin program studi untuk kepastian."

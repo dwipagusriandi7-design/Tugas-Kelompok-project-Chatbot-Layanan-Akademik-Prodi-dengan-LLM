@@ -1,0 +1,167 @@
+
+{
+  "kamus_intent": {
+    "informasi_prodi": {
+      "deskripsi": "Informasi umum mengenai profil, visi, misi, fasilitas, dan kontak program studi.",
+      "keywords": [
+        "prodi",
+        "program studi",
+        "profil",
+        "visi",
+        "misi",
+        "fasilitas",
+        "kontak",
+        "keunggulan",
+        "kompetensi"
+      ]
+    },
+    "jadwal_kuliah": {
+      "deskripsi": "Informasi jadwal perkuliahan, jam, hari, ruang kelas, dan perubahan jadwal.",
+      "keywords": [
+        "jadwal",
+        "kuliah",
+        "perkuliahan",
+        "jam",
+        "hari",
+        "kelas",
+        "ruangan",
+        "ruang",
+        "bentrok",
+        "matkul"
+      ]
+    },
+    "kalender_akademik": {
+      "deskripsi": "Informasi tanggal dan agenda akademik seperti awal semester, UTS, UAS, libur, KRS, UKT, dan wisuda.",
+      "keywords": [
+        "kalender akademik",
+        "semester",
+        "uts",
+        "uas",
+        "libur",
+        "wisuda",
+        "registrasi",
+        "tanggal",
+        "ukt",
+        "awal kuliah"
+      ]
+    },
+    "krs": {
+      "deskripsi": "Informasi Kartu Rencana Studi, pengisian, perubahan, persetujuan, dan kendala KRS.",
+      "keywords": [
+        "krs",
+        "kartu rencana studi",
+        "isi krs",
+        "pengisian",
+        "revisi",
+        "ubah mata kuliah",
+        "ambil matkul",
+        "persetujuan"
+      ]
+    },
+    "khs": {
+      "deskripsi": "Informasi Kartu Hasil Studi, akses, penerbitan, unduhan, dan koreksi KHS.",
+      "keywords": [
+        "khs",
+        "kartu hasil studi",
+        "hasil studi",
+        "unduh",
+        "download",
+        "nilai belum lengkap",
+        "koreksi khs"
+      ]
+    },
+    "nilai": {
+      "deskripsi": "Informasi nilai mata kuliah, IP, IPK, transkrip, dan klarifikasi atau keberatan nilai.",
+      "keywords": [
+        "nilai",
+        "ip",
+        "ipk",
+        "indeks prestasi",
+        "transkrip",
+        "nilai akhir",
+        "komplain nilai",
+        "keberatan nilai"
+      ]
+    },
+    "dosen": {
+      "deskripsi": "Informasi daftar dosen, dosen pengampu, dosen pembimbing akademik, kontak, dan konsultasi.",
+      "keywords": [
+        "dosen",
+        "pengajar",
+        "pengampu",
+        "dosen pa",
+        "pembimbing akademik",
+        "kontak dosen",
+        "konsultasi"
+      ]
+    },
+    "kurikulum": {
+      "deskripsi": "Informasi struktur kurikulum, mata kuliah wajib dan pilihan, SKS, prasyarat, dan deskripsi mata kuliah.",
+      "keywords": [
+        "kurikulum",
+        "mata kuliah",
+        "matkul",
+        "sks",
+        "wajib",
+        "pilihan",
+        "prasyarat",
+        "semester",
+        "kelulusan"
+      ]
+    },
+    "praktikum": {
+      "deskripsi": "Informasi kegiatan praktikum, jadwal, modul, perlengkapan, kehadiran, dan laporan.",
+      "keywords": [
+        "praktikum",
+        "jadwal praktikum",
+        "modul",
+        "laporan",
+        "asisten",
+        "laboratorium",
+        "lab",
+        "izin praktikum"
+      ]
+    },
+    "magang": {
+      "deskripsi": "Informasi program magang, persyaratan, pendaftaran, tempat magang, dokumen, dan penilaian.",
+      "keywords": [
+        "magang",
+        "internship",
+        "tempat magang",
+        "daftar magang",
+        "surat pengantar",
+        "persyaratan",
+        "durasi",
+        "penilaian"
+      ]
+    },
+    "tugas_akhir": {
+      "deskripsi": "Informasi tugas akhir, pengajuan judul, proposal, pembimbing, seminar, dan sidang.",
+      "keywords": [
+        "tugas akhir",
+        "ta",
+        "skripsi",
+        "judul",
+        "proposal",
+        "pembimbing",
+        "seminar proposal",
+        "sidang",
+        "pedoman"
+      ]
+    },
+    "administrasi": {
+      "deskripsi": "Informasi layanan administrasi akademik, surat, legalisasi, perbaikan data, dan kendala akun.",
+      "keywords": [
+        "administrasi",
+        "surat aktif",
+        "surat keterangan",
+        "surat pengantar",
+        "rekomendasi",
+        "legalisasi",
+        "akun akademik",
+        "formulir",
+        "data pribadi"
+      ]
+    }
+  }
+}

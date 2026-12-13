@@ -1,0 +1,31 @@
+{
+  "catatan": "Threshold dikalibrasi pada validation split intent + validasi fallback terpisah; uji.csv hanya untuk evaluasi akhir.",
+  "jumlah_intent": 14,
+  "jumlah_contoh_latih": 132,
+  "jumlah_contoh_validasi_dikenal": 33,
+  "jumlah_contoh_validasi_fallback": 12,
+  "sebelum_word_cosine_threshold": 0.34,
+  "sesudah_char_cosine_threshold": 0.48,
+  "sebelum_word_logreg_threshold": 0.1,
+  "sesudah_char_logreg_threshold": 0.12,
+  "validation_macro_f1_word_cosine": 0.4587,
+  "validation_macro_f1_char_cosine": 0.6669,
+  "validation_macro_f1_word_logreg": 0.698,
+  "validation_macro_f1_char_logreg": 0.8041,
+  "kelas": [
+    "jadwal",
+    "krs",
+    "ukt",
+    "cuti",
+    "skripsi",
+    "beasiswa",
+    "transkrip",
+    "kontak",
+    "salam",
+    "terima_kasih",
+    "wisuda",
+    "pkl",
+    "surat_aktif",
+    "perwalian"
+  ]
+}

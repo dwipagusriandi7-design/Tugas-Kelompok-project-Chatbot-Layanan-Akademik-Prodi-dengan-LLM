@@ -1,0 +1,15 @@
+﻿intent,precision,recall,f1_score,support,status
+beasiswa,0.6667,0.5,0.5714,4,perlu ditinjau
+kontak,0.6,0.75,0.6667,4,perlu ditinjau
+cuti,1.0,0.75,0.8571,4,cukup baik
+pkl,1.0,0.75,0.8571,4,cukup baik
+salam,1.0,0.75,0.8571,4,cukup baik
+surat_aktif,1.0,0.75,0.8571,4,cukup baik
+transkrip,1.0,0.75,0.8571,4,cukup baik
+wisuda,1.0,0.75,0.8571,4,cukup baik
+jadwal,0.8,1.0,0.8889,4,cukup baik
+krs,0.8,1.0,0.8889,4,cukup baik
+perwalian,1.0,1.0,1.0,4,cukup baik
+skripsi,1.0,1.0,1.0,4,cukup baik
+terima_kasih,1.0,1.0,1.0,4,cukup baik
+ukt,1.0,1.0,1.0,4,cukup baik

@@ -1,5 +1,55 @@
+
 [
-  {"q": "[ISI pertanyaan uji FAQ]", "expected": "faq"},
-  {"q": "[ISI pertanyaan kompleks yang jawabannya ada di dokumen]", "expected": "rag"},
-  {"q": "[ISI pertanyaan di luar topik]", "expected": "refused"}
+  {
+    "q": "Jelaskan profil Program Studi Informatika (S1) Universitas Negeri Padang dan bidang keilmuan yang dipelajari.",
+    "expected": "rag"
+  },
+  {
+    "q": "Siapa saja dosen yang tercantum dalam data dosen Program Studi Informatika UNP?",
+    "expected": "rag"
+  },
+  {
+    "q": "Apa saja mata kuliah yang terdapat dalam kurikulum Program Studi Informatika UNP?",
+    "expected": "rag"
+  },
+  {
+    "q": "Apa jadwal kegiatan akademik mahasiswa Informatika UNP pada semester Juli sampai Desember 2025 dan Januari sampai Juni 2026, termasuk pendaftaran KRS, perkuliahan, UTS, dan UAS?",
+    "expected": "rag"
+  },
+  {
+    "q": "Bagaimana informasi mengenai pengisian KRS dan akses KHS mahasiswa berdasarkan dokumen akademik?",
+    "expected": "rag"
+  },
+  {
+    "q": "Bagaimana cara mahasiswa mengetahui informasi nilai dan hasil studi?",
+    "expected": "rag"
+  },
+  {
+    "q": "Mata kuliah apa saja yang memiliki kegiatan praktikum dalam kurikulum Informatika?",
+    "expected": "rag"
+  },
+  {
+    "q": "Berapa SKS mata kuliah Praktek Industri atau Magang dalam kurikulum Informatika?",
+    "expected": "rag"
+  },
+  {
+    "q": "Berapa SKS mata kuliah Tugas Akhir atau Skripsi dalam kurikulum Informatika?",
+    "expected": "rag"
+  },
+  {
+    "q": "Informasi administrasi akademik apa saja yang tersedia untuk mahasiswa Informatika?",
+    "expected": "rag"
+  },
+  {
+    "q": "Apa saja bidang keilmuan yang menjadi fokus pembelajaran di Informatika UNP?",
+    "expected": "rag"
+  },
+  {
+    "q": "Bagaimana informasi mengenai fasilitas laboratorium yang tersedia untuk mendukung pembelajaran Informatika?",
+    "expected": "rag"
+  },
+  {
+    "q": "Bagaimana cara membuat kue cokelat dan apa saja bahan yang dibutuhkan?",
+    "expected": "refused"
+  }
 ]

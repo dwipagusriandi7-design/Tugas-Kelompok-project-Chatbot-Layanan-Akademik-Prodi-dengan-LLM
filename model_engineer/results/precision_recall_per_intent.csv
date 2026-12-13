@@ -1,0 +1,91 @@
+﻿metode,intent,precision,recall,f1_score,support
+Baseline Always Fallback,beasiswa,0.0,0.0,0.0,4
+Baseline Always Fallback,cuti,0.0,0.0,0.0,4
+Baseline Always Fallback,fallback,0.1765,1.0,0.3,12
+Baseline Always Fallback,jadwal,0.0,0.0,0.0,4
+Baseline Always Fallback,kontak,0.0,0.0,0.0,4
+Baseline Always Fallback,krs,0.0,0.0,0.0,4
+Baseline Always Fallback,perwalian,0.0,0.0,0.0,4
+Baseline Always Fallback,pkl,0.0,0.0,0.0,4
+Baseline Always Fallback,salam,0.0,0.0,0.0,4
+Baseline Always Fallback,skripsi,0.0,0.0,0.0,4
+Baseline Always Fallback,surat_aktif,0.0,0.0,0.0,4
+Baseline Always Fallback,terima_kasih,0.0,0.0,0.0,4
+Baseline Always Fallback,transkrip,0.0,0.0,0.0,4
+Baseline Always Fallback,ukt,0.0,0.0,0.0,4
+Baseline Always Fallback,wisuda,0.0,0.0,0.0,4
+Rule-Based,beasiswa,0.75,0.75,0.75,4
+Rule-Based,cuti,1.0,0.75,0.8571,4
+Rule-Based,fallback,0.5,0.9167,0.6471,12
+Rule-Based,jadwal,0.5714,1.0,0.7273,4
+Rule-Based,kontak,1.0,0.75,0.8571,4
+Rule-Based,krs,1.0,1.0,1.0,4
+Rule-Based,perwalian,1.0,0.5,0.6667,4
+Rule-Based,pkl,1.0,1.0,1.0,4
+Rule-Based,salam,1.0,0.75,0.8571,4
+Rule-Based,skripsi,1.0,0.75,0.8571,4
+Rule-Based,surat_aktif,1.0,0.25,0.4,4
+Rule-Based,terima_kasih,1.0,0.75,0.8571,4
+Rule-Based,transkrip,1.0,0.75,0.8571,4
+Rule-Based,ukt,1.0,0.5,0.6667,4
+Rule-Based,wisuda,1.0,1.0,1.0,4
+"TF-IDF + Cosine (word, sebelum)",beasiswa,0.4,0.5,0.4444,4
+"TF-IDF + Cosine (word, sebelum)",cuti,1.0,0.5,0.6667,4
+"TF-IDF + Cosine (word, sebelum)",fallback,0.6471,0.9167,0.7586,12
+"TF-IDF + Cosine (word, sebelum)",jadwal,1.0,0.75,0.8571,4
+"TF-IDF + Cosine (word, sebelum)",kontak,1.0,1.0,1.0,4
+"TF-IDF + Cosine (word, sebelum)",krs,0.75,0.75,0.75,4
+"TF-IDF + Cosine (word, sebelum)",perwalian,0.75,0.75,0.75,4
+"TF-IDF + Cosine (word, sebelum)",pkl,0.6667,0.5,0.5714,4
+"TF-IDF + Cosine (word, sebelum)",salam,1.0,0.75,0.8571,4
+"TF-IDF + Cosine (word, sebelum)",skripsi,1.0,0.75,0.8571,4
+"TF-IDF + Cosine (word, sebelum)",surat_aktif,1.0,0.5,0.6667,4
+"TF-IDF + Cosine (word, sebelum)",terima_kasih,1.0,1.0,1.0,4
+"TF-IDF + Cosine (word, sebelum)",transkrip,0.6667,0.5,0.5714,4
+"TF-IDF + Cosine (word, sebelum)",ukt,0.75,0.75,0.75,4
+"TF-IDF + Cosine (word, sebelum)",wisuda,0.5714,1.0,0.7273,4
+"TF-IDF + Logistic Regression (word, sebelum)",beasiswa,1.0,0.5,0.6667,4
+"TF-IDF + Logistic Regression (word, sebelum)",cuti,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (word, sebelum)",fallback,0.6667,0.8333,0.7407,12
+"TF-IDF + Logistic Regression (word, sebelum)",jadwal,0.8,1.0,0.8889,4
+"TF-IDF + Logistic Regression (word, sebelum)",kontak,0.8,1.0,0.8889,4
+"TF-IDF + Logistic Regression (word, sebelum)",krs,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (word, sebelum)",perwalian,0.8,1.0,0.8889,4
+"TF-IDF + Logistic Regression (word, sebelum)",pkl,0.8,1.0,0.8889,4
+"TF-IDF + Logistic Regression (word, sebelum)",salam,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (word, sebelum)",skripsi,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (word, sebelum)",surat_aktif,1.0,1.0,1.0,4
+"TF-IDF + Logistic Regression (word, sebelum)",terima_kasih,1.0,1.0,1.0,4
+"TF-IDF + Logistic Regression (word, sebelum)",transkrip,1.0,1.0,1.0,4
+"TF-IDF + Logistic Regression (word, sebelum)",ukt,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (word, sebelum)",wisuda,1.0,1.0,1.0,4
+"TF-IDF + Cosine (char_wb, sesudah)",beasiswa,0.5,0.5,0.5,4
+"TF-IDF + Cosine (char_wb, sesudah)",cuti,0.75,0.75,0.75,4
+"TF-IDF + Cosine (char_wb, sesudah)",fallback,0.6316,1.0,0.7742,12
+"TF-IDF + Cosine (char_wb, sesudah)",jadwal,1.0,1.0,1.0,4
+"TF-IDF + Cosine (char_wb, sesudah)",kontak,1.0,1.0,1.0,4
+"TF-IDF + Cosine (char_wb, sesudah)",krs,0.8,1.0,0.8889,4
+"TF-IDF + Cosine (char_wb, sesudah)",perwalian,1.0,0.75,0.8571,4
+"TF-IDF + Cosine (char_wb, sesudah)",pkl,1.0,0.75,0.8571,4
+"TF-IDF + Cosine (char_wb, sesudah)",salam,1.0,0.75,0.8571,4
+"TF-IDF + Cosine (char_wb, sesudah)",skripsi,1.0,0.75,0.8571,4
+"TF-IDF + Cosine (char_wb, sesudah)",surat_aktif,1.0,0.5,0.6667,4
+"TF-IDF + Cosine (char_wb, sesudah)",terima_kasih,1.0,1.0,1.0,4
+"TF-IDF + Cosine (char_wb, sesudah)",transkrip,1.0,0.75,0.8571,4
+"TF-IDF + Cosine (char_wb, sesudah)",ukt,1.0,0.75,0.8571,4
+"TF-IDF + Cosine (char_wb, sesudah)",wisuda,0.75,0.75,0.75,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",beasiswa,0.6667,0.5,0.5714,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",cuti,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",fallback,0.6875,0.9167,0.7857,12
+"TF-IDF + Logistic Regression (char_wb, sesudah)",jadwal,0.8,1.0,0.8889,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",kontak,0.6,0.75,0.6667,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",krs,0.8,1.0,0.8889,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",perwalian,1.0,1.0,1.0,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",pkl,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",salam,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",skripsi,1.0,1.0,1.0,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",surat_aktif,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",terima_kasih,1.0,1.0,1.0,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",transkrip,1.0,0.75,0.8571,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",ukt,1.0,1.0,1.0,4
+"TF-IDF + Logistic Regression (char_wb, sesudah)",wisuda,1.0,0.75,0.8571,4

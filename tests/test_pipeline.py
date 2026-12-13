@@ -97,9 +97,10 @@ def test_dokumen_beda_prodi_tidak_tercampur():
     assert respond("Berapa SKS Sistem Operasi?", KB, None).route == "clarify"
 
 
-def test_data_asli_template_tidak_terindeks():
+def test_berkas_contoh_tidak_terindeks():
+    # data/ kini berisi dokumen asli; yang harus tetap terjaga: berkas template berawalan "contoh" tidak diindeks
     real = KnowledgeBase.load(ROOT / "data" / "faq.json", ROOT / "data" / "dokumen")
-    assert real.report.faq_loaded == 0 and real.report.chunks == 0
+    assert not any("contoh" in str(f).lower() for f in real.report.files_indexed)
 
 
 if __name__ == "__main__":
