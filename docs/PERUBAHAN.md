@@ -77,3 +77,15 @@ Pertanyaan -> deteksi prodi/angkatan -> [ambigu: minta klarifikasi | angkatan ta
 **Judul:** Hybrid FAQ + RAG terbatas, knowledge base bertingkat, dan pagar LLM
 
 **Isi:** mengubah chatbot dari RAG murni menjadi dua lapisan sesuai arahan dosen (KB lokal + TF-IDF untuk pertanyaan umum, LLM hanya dari dokumen untuk pertanyaan kompleks). Menambahkan router/guard/validator, filter prodi dan angkatan, preprocessing bahasa Indonesia, data demo, 18 tes otomatis, dan dokumentasi. Detail per modul di `docs/PERUBAHAN.md`. Perhatian reviewer: `backend/main.py` diganti (pemanggilan Gemini lewat REST) dan struktur data dipindah dari `backend/data/` ke `data/` dan `demo/`.
+
+## App/Integration: Flask, antarmuka, masking, log, dan fallback (Kelompok 3)
+- **Backend dipindah dari FastAPI ke Flask** (`backend/main.py`) sesuai panduan ("Flask /chat"). Logika pipeline tidak berubah. Endpoint: `POST /chat` (alias `/api/chat`) dan `GET /api/health`. Dokumentasi otomatis `/docs` tidak lagi tersedia.
+- Respons `/chat` kini memuat `intent` dan `catatan`; masukan tidak valid dijawab HTTP 400, badan terlalu besar 413, pesan lebih dari 2.000 karakter dipotong. Galat tak terduga dijawab JSON 500 yang generik.
+- Antarmuka percakapan baru (`frontend/`), berbasis uiCookies Chat UI (AI Assistant, gratis, atribusi di komentar berkas): spanduk "chatbot, bukan admin", penghitung karakter, sumber, catatan, galat dengan tombol "Coba lagi", gaya khusus rujukan ke admin.
+- `backend/masking.py`: masking NIM (8-10 digit), nomor HP, dan email sebelum klasifikasi, log, dan pengiriman ke LLM.
+- `backend/log_db.py`: log SQLite (waktu, intent, skor, route), pesan tidak disimpan bawaan, retensi 30 hari saat server start.
+- Fallback lokal saat LLM gagal (sebelumnya HTTP 502). Rute sensitif (keuangan pribadi, kesehatan mental, pelecehan) diarahkan ke manusia.
+- `backend/intents.py`: pemuat `data/intents.json`; jawaban dari intent bisa diaktifkan dengan `JAWABAN_DARI_INTENT=1` (bawaan mati, menunggu kesepakatan tim).
+- `backend/intent_model.py` (Model Engineer) dimuat otomatis bila ada; galat di dalam berkas itu tidak disembunyikan, tetapi `classify()` yang gagal saat dipakai tidak mematikan chatbot.
+- Tes baru: `test_masking_logdb.py`, `test_app.py`, `test_intents.py`.
+- Jalankan: `python -m backend.main` (atau `python -m flask --app backend.main run --debug --port 8000`).
