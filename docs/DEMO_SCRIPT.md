@@ -3,7 +3,7 @@
 Siapkan mode demo (data fiktif):
 ```powershell
 $env:KB_MODE="demo"
-python -m uvicorn backend.main:app --reload
+python -m backend.main
 python -m http.server 5500 --directory frontend    # terminal kedua
 ```
 Cek `http://127.0.0.1:8000/api/health`: `kb_mode` harus `DEMO`, `faq_entries` 24, `doc_chunks` 48.

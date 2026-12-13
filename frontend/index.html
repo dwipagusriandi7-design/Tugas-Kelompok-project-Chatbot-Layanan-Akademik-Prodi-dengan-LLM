@@ -1,59 +1,44 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chatbot Akademik | Teknik Informatika</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="app">
-      <header class="top">
-        <div class="logo">AI</div>
-        <div>
-          <h1>Asisten Akademik</h1>
-          <p>Program Studi Teknik Informatika</p>
-        </div>
-        <span class="status">● Online lokal</span>
-      </header>
-      <section class="intro">
-        <span class="eyebrow">LAYANAN AKADEMIK</span>
-        <h2>Halo, mahasiswa!</h2>
-        <p>
-          Ada yang bisa saya bantu? Tanyakan informasi akademik program studi.
-        </p>
-        <div class="quick">
-          <button data-question="Bagaimana cara mengurus KRS?">
-            Pengurusan KRS
-          </button>
-          <button data-question="Bagaimana prosedur tugas akhir?">
-            Tugas akhir
-          </button>
-          <button data-question="Di mana saya mendapatkan informasi kurikulum?">
-            Kurikulum
-          </button>
-        </div>
-      </section>
-      <section id="messages" class="messages" aria-live="polite">
-        <div class="bubble bot">
-          Selamat datang! Saya asisten virtual layanan akademik. Silakan
-          tuliskan pertanyaan Anda.
-        </div>
-      </section>
-      <form id="chat-form" class="composer">
-        <input
-          id="message"
-          autocomplete="off"
-          placeholder="Tulis pertanyaan akademik..."
-          maxlength="2000"
-          required
-        />
-        <button id="send" type="submit">Kirim</button>
-      </form>
-      <footer>
-        Informasi chatbot harus diverifikasi melalui kanal resmi program studi.
-      </footer>
-    </main>
-    <script src="script.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asisten Akademik Prodi</title>
+  <!-- Tampilan berbasis uiCookies Chat UI (AI Assistant), gratis; lisensi: https://uicookies.com/license/ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="ai" data-assistant>
+  <div class="ai-head">
+    <span class="ai-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></span>
+    <h2 id="ai-title">Asisten Akademik Prodi</h2>
+    <p>Chatbot layanan akademik</p>
+  </div>
+  <p class="ai-banner" role="note"><strong>Anda berbicara dengan chatbot, bukan admin prodi.</strong> Jangan menulis NIM, nomor HP, atau data pribadi lain. Pesan dapat diproses layanan LLM pihak ketiga. Untuk urusan pribadi, hubungi admin prodi.</p>
+  <div class="ai-log" role="log" aria-live="polite" aria-labelledby="ai-title" tabindex="0" data-log>
+    <div class="ai-empty" data-empty>
+      <h3>Halo! Apa yang ingin Anda tanyakan tentang layanan akademik?</h3>
+      <div class="ai-cards" role="group" aria-label="Contoh pertanyaan">
+        <button class="ai-card" type="button" data-prompt><b>Bagaimana cara mengisi KRS?</b><span>Pengisian dan persetujuan dosen PA</span></button>
+        <button class="ai-card" type="button" data-prompt><b>Bagaimana cara mengajukan cuti akademik?</b><span>Syarat dan prosedur cuti</span></button>
+        <button class="ai-card" type="button" data-prompt><b>Apa saja info beasiswa yang tersedia?</b><span>Jenis dan cara mendaftar</span></button>
+        <button class="ai-card" type="button" data-prompt><b>Bagaimana cara meminta surat aktif kuliah?</b><span>Prosedur permintaan surat</span></button>
+      </div>
+    </div>
+  </div>
+  <form class="ai-composer" data-composer>
+    <label class="sr-only" for="ai-input">Tulis pertanyaan</label>
+    <textarea id="ai-input" rows="1" maxlength="2000" placeholder="Tulis pertanyaan akademik..." aria-describedby="ai-count" data-input></textarea>
+    <button class="ai-send" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="sr-only">Kirim</span></button>
+  </form>
+  <p class="ai-count" id="ai-count" data-count>0 / 2000</p>
+  <p class="ai-note">Chatbot dapat keliru. Verifikasi informasi penting melalui kanal resmi prodi.<span data-updated></span></p>
+  <p class="sr-only" role="status" data-status></p>
+  <template data-tpl="user"><div class="ai-user"><p class="sr-only">Anda, <time data-time></time></p><p class="ai-bubble" data-text></p></div></template>
+  <template data-tpl="bot"><div class="ai-bot" data-bot><span class="ai-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></span><div><p class="ai-who">Asisten Akademik <time data-time></time></p><p class="ai-thinking" data-thinking hidden><span class="ai-dots" aria-hidden="true"><i></i><i></i><i></i></span>Sedang mencari informasi</p><div class="ai-answer" data-answer></div><div class="ai-meta" data-meta></div></div></div></template>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
 </html>

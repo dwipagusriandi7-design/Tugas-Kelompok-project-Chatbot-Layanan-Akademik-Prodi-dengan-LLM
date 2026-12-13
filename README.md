@@ -1,6 +1,6 @@
 # Chatbot Layanan Akademik Prodi
 
-Chatbot hybrid dengan dua lapisan. Backend FastAPI, frontend HTML/CSS/JavaScript, Google Gemini API.
+Chatbot hybrid dengan dua lapisan. Backend Flask, frontend HTML/CSS/JavaScript, Google Gemini API.
 
 ```
 Pertanyaan -> [Facets]    deteksi prodi/angkatan: ambigu -> minta klarifikasi, tidak tersedia -> ditolak
@@ -20,7 +20,10 @@ chatbot-akademik/
 ├── .gitignore
 │
 ├── backend/               KODE server (tidak berisi data)
-│   ├── main.py            API FastAPI + pemanggilan Gemini
+│   ├── main.py            API Flask + pemanggilan Gemini
+│   ├── masking.py         masking NIM, nomor HP, email
+│   ├── log_db.py          log SQLite + retensi
+│   ├── intents.py         pemuat data/intents.json
 │   ├── pipeline.py        router, guard, prompt terbatas, validator   (inti Modul 3)
 │   ├── gemini_rest.py     pemanggil Gemini lewat REST (retry, timeout)
 │   ├── knowledge_base.py  memuat FAQ + dokumen, chunking, indeks TF-IDF
@@ -43,6 +46,9 @@ chatbot-akademik/
 │
 ├── tests/
 │   ├── test_pipeline.py   uji pagar LLM tanpa API key
+│   ├── test_app.py        enam skenario uji aplikasi + sambungan klasifier
+│   ├── test_masking_logdb.py  uji masking dan log SQLite
+│   ├── test_intents.py    uji pemuat intents.json
 │   └── run_eval.py        tabel uji coba routing
 │
 └── docs/
@@ -97,12 +103,12 @@ Isi `GEMINI_API_KEY` pada `.env`. Jangan pernah mengunggah `.env` ke GitHub.
 **Mode demo** (data fiktif, langsung bisa dicoba):
 ```powershell
 $env:KB_MODE="demo"
-python -m uvicorn backend.main:app --reload
+python -m backend.main
 ```
 **Mode asli** (data resmi di `data/`): jalankan tanpa baris `KB_MODE`.
 
-Server: `http://127.0.0.1:8000`, dokumentasi API: `http://127.0.0.1:8000/docs`, status: `/api/health`
-(menampilkan `kb_mode`, jumlah FAQ dan chunk). Respons `/api/chat` memuat `route` (faq / rag / extractive / clarify / refused) dan `score`.
+Server: `http://127.0.0.1:8000`, status: `/api/health`
+(menampilkan `kb_mode`, jumlah FAQ dan chunk). Respons `/chat` (alias `/api/chat`) memuat `answer`, `sources`, `route`, `intent`, `score`, `catatan`; lihat bagian Aplikasi chat.
 Tanpa `GEMINI_API_KEY`, FAQ tetap berfungsi dan jalur RAG menampilkan kutipan dokumen.
 
 Frontend, di terminal kedua:
@@ -110,6 +116,79 @@ Frontend, di terminal kedua:
 python -m http.server 5500 --directory frontend
 ```
 Buka `http://127.0.0.1:5500`. Skenario demonstrasi: `docs/DEMO_SCRIPT.md`.
+
+## Aplikasi chat: endpoint, privasi, dan log
+
+### Menjalankan (Flask)
+```powershell
+$env:KB_MODE="demo"
+python -m backend.main
+```
+Alternatif dengan auto-reload: `python -m flask --app backend.main run --debug --port 8000`.
+Frontend: `python -m http.server 5500 --directory frontend` lalu buka `http://127.0.0.1:5500`.
+
+### Endpoint
+| Metode dan alamat | Fungsi |
+|---|---|
+| `POST /chat` (alias `/api/chat`) | kirim pertanyaan, terima jawaban |
+| `GET /api/health` | status: `kb_mode`, jumlah FAQ dan chunk, apakah `intent_model` dan `intents.json` termuat |
+
+Permintaan: `{"message": "bagaimana cara mengisi krs"}`
+
+Respons:
+```json
+{"answer": "...", "sources": ["FAQ krs-cara"], "route": "faq", "intent": "faq", "score": 0.82, "catatan": ""}
+```
+| Field | Arti |
+|---|---|
+| `route` | `faq`, `rag`, `extractive`, `clarify`, `refused`, `intent`, atau `rujuk_admin` |
+| `intent` | hasil `classify()` bila `backend/intent_model.py` tersedia; bila belum, sama dengan `route` |
+| `catatan` | keterangan untuk pengguna, mis. pesan dipotong atau LLM tidak tersedia |
+
+Perilaku penting:
+- **JSON tidak valid, `message` bukan teks, atau pesan kosong atau kurang dari 2 karakter** menghasilkan HTTP 400 berisi `{"detail": "..."}`. Badan permintaan lebih dari 64 KB menghasilkan HTTP 413.
+- **Pesan lebih dari 2.000 karakter** dipotong, dan `catatan` memberi tahu pengguna.
+- **LLM tidak tersedia** (key salah, jaringan mati): chatbot tetap menjawab dari data lokal dan mengisi `catatan`; tidak ada HTTP 502. Percobaan ulang ke Gemini membuat jawaban pada kasus ini bisa terlambat beberapa detik.
+- **Kata kunci sensitif** (keuangan pribadi, kesehatan mental, pelecehan; daftar `KATA_SENSITIF` di `backend/main.py`) dijawab dengan arahan ke admin atau layanan konseling. Daftar ini masih draf dan perlu disetujui Ketua/QA.
+- **Model klasifikasi** (`backend/intent_model.py`, fungsi `classify(teks) -> (intent, skor)`) dimuat otomatis bila ada. Bila `classify()` gagal saat dipakai, chatbot tetap menjawab dari pipeline.
+- **Jawaban dari `intents.json`** (opsional): set `JAWABAN_DARI_INTENT=1`. Format: `{"krs": {"contoh": [...], "respons": "..." atau ["...", "..."], "sumber": "https://...", "diperbarui": "7 Des 2026"}}`; `sumber` dan `diperbarui` opsional. Intent `fallback` dijawab dengan arahan ke admin; intent yang tidak ada di berkas jatuh ke pipeline.
+
+### Privasi dan log
+- **Masking** (`backend/masking.py`) dijalankan **sebelum** pesan diklasifikasi, dikirim ke LLM, atau disimpan. Yang disamarkan menjadi `********`: deretan 8 sampai 10 digit tanpa spasi (NIM), nomor HP Indonesia (08..., +628..., 628...), dan alamat email.
+- **Yang tidak tersamar:** NIM yang ditulis dengan spasi atau tanda hubung, nama orang, dan data pribadi lain dalam kalimat. Karena itu antarmuka meminta pengguna tidak menulis data pribadi.
+- **Log** (`data/chat_log.db`, SQLite) menyimpan waktu (UTC), intent, skor, dan route. **Isi pesan tidak disimpan secara bawaan.** Pesan (yang sudah disamarkan) hanya disimpan bila `LOG_SIMPAN_PESAN=1`.
+- **Retensi:** baris lebih tua dari `LOG_RETENSI_HARI` (bawaan 30) dihapus **saat server dijalankan**. Server yang menyala terus tidak membersihkan sendiri sampai di-restart.
+- **LLM pihak ketiga:** bila `GEMINI_API_KEY` diisi, pesan (yang sudah disamarkan) dikirim ke Google Gemini. Hal ini diberitahukan kepada pengguna di spanduk antarmuka.
+- `*.db` diabaikan oleh `.gitignore`; jangan pernah meng-commit file log atau `.env`.
+
+Variabel `.env` tambahan: `LOG_DB_PATH`, `LOG_RETENSI_HARI`, `LOG_SIMPAN_PESAN`, `INTENTS_PATH`, `JAWABAN_DARI_INTENT`, `CORS_ORIGINS`, `PORT` (lihat `.env.example`).
+
+Memeriksa isi log:
+```powershell
+python -c "import sqlite3;[print(r) for r in sqlite3.connect('data/chat_log.db').execute('select waktu,intent,skor,route,pesan_masked from chat_log order by id desc limit 10')]"
+```
+
+### Menjalankan tes
+```powershell
+python -m pytest tests -q
+```
+Peringatan `DeprecationWarning` dari pustaka Sastrawi bisa diabaikan (`-W ignore::DeprecationWarning`).
+
+### Skenario uji aplikasi
+| No | Skenario | Tes di `tests/test_app.py` | Catatan |
+|---|---|---|---|
+| 1 | Pertanyaan baku | `test_1_pertanyaan_baku` | |
+| 2 | Bahasa santai atau typo | `test_2_bahasa_santai` | Baru memeriksa ada jawaban; penilaian intent menunggu n-gram karakter dari Model Engineer |
+| 3 | Di luar cakupan | `test_3_di_luar_cakupan` | |
+| 4 | Pesan memuat NIM | `test_4_nim_tersamar_di_log`, `test_4b_...` | NIM tidak ada di log; dengan `LOG_SIMPAN_PESAN=1` tampil `********` |
+| 5 | Pesan kosong atau 2.000+ karakter | `test_5_...`, `test_5b_...`, `test_5c_...` | HTTP 400, pemotongan, HTTP 413 |
+| 6 | API LLM mati | `test_6_llm_mati_fallback_lokal` | Memastikan jalur LLM benar-benar dicoba, lalu fallback lokal menjawab |
+
+### Keterbatasan yang diketahui
+- `intent` sementara sama dengan `route` sampai `backend/intent_model.py` (Model Engineer) tersedia.
+- Pola masking tidak mengenali NIM bertanda baca atau berspasi.
+- Tes otomatis memakai LLM tiruan; uji dengan Gemini sungguhan dilakukan manual.
+- Server pengembangan Flask tidak untuk produksi.
 
 ## Mengisi knowledge base asli
 Baca `docs/KB_GUIDE.md`. Ringkasnya: FAQ terverifikasi di `data/faq.json`, dokumen resmi di `data/dokumen/`.
