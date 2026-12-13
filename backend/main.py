@@ -12,10 +12,14 @@ from .log_db import init_db, log_chat
 from .masking import mask
 from .pipeline import LLMError, respond
 
-# Disediakan Model Engineer: classify(teks) -> (intent, skor). Jika gagal diimpor, classify = None.
+# Adaptor ke model Model Engineer: classify(teks) -> (intent, skor). Bila model belum tersedia (belum dilatih,
+# folder model_engineer/ tidak ada), classify = None dan intent sementara sama dengan route pipeline.
 try:
-    from .intent_model import classify
-except Exception:  # intent_model belum ada atau rusak -> pakai route pipeline sebagai intent
+    from . import intent_model as _intent_model
+    classify = _intent_model.classify if _intent_model.TERSEDIA else None
+except ModuleNotFoundError as exc:
+    if exc.name != f"{__package__}.intent_model":
+        raise
     classify = None
 
 logging.basicConfig(level=logging.INFO)
@@ -31,8 +35,16 @@ init_db()
 intents = load_intents()
 log.info("intents.json: %d intent dimuat", len(intents))
 
-API_KEY = os.getenv("GEMINI_API_KEY") or None
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash")
+# Penyedia LLM: gemini (bawaan) atau groq. Kunci selalu dari .env, tidak pernah dari kode.
+PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
+if PROVIDER not in ("gemini", "groq"):
+    raise ValueError("LLM_PROVIDER harus 'gemini' atau 'groq'")
+if PROVIDER == "gemini":
+    API_KEY = os.getenv("GEMINI_API_KEY") or None
+    MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+else:
+    API_KEY = os.getenv("GROQ_API_KEY") or None
+    MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 TIMEOUT = float(os.getenv("GEMINI_TIMEOUT", "60"))
 # 1 = jawaban diambil dari intents.json berdasarkan intent hasil classify(); 0 = jawaban dari pipeline (bawaan)
 JAWABAN_DARI_INTENT = os.getenv("JAWABAN_DARI_INTENT", "0") == "1"
@@ -56,10 +68,16 @@ PESAN_RUJUK_ADMIN = (
 )
 
 
-def call_gemini(system: str, user: str) -> str | None:
-    """Panggilan REST langsung (tanpa SDK). Aturan dipisah dari data pengguna lewat systemInstruction."""
+def call_llm(system: str, user: str) -> str | None:
+    """Panggilan REST langsung (tanpa SDK) ke penyedia terpilih; semua galat penyedia dijadikan LLMError."""
     try:
-        return generate(system, user, model=MODEL, api_key=API_KEY, timeout=TIMEOUT)
+        if PROVIDER == "gemini":
+            return generate(system, user, model=MODEL, api_key=API_KEY, timeout=TIMEOUT)
+        from .groq_rest import GroqRestError, generate as generate_groq   # impor malas: berkas hanya perlu bila dipakai
+        try:
+            return generate_groq(system, user, model=MODEL, api_key=API_KEY, timeout=TIMEOUT)
+        except GroqRestError as exc:
+            raise LLMError(str(exc)) from exc
     except GeminiRestError as exc:
         raise LLMError(str(exc)) from exc
 
@@ -100,7 +118,7 @@ def _galat_tak_terduga(exc: Exception):
 @app.get("/api/health")
 def health():
     return jsonify({"status": "ok", "framework": "flask", "kb_mode": config.KB_MODE.upper(),
-                    "gemini_configured": bool(API_KEY), "model": MODEL, "faq_entries": kb.report.faq_loaded,
+                    "llm_provider": PROVIDER, "llm_configured": bool(API_KEY), "gemini_configured": PROVIDER == "gemini" and bool(API_KEY), "model": MODEL, "faq_entries": kb.report.faq_loaded,
                     "doc_chunks": kb.report.chunks, "retrieval": "tfidf",
                     "intent_model": classify is not None, "intents_loaded": len(intents),
                     "jawaban_dari_intent": JAWABAN_DARI_INTENT})
@@ -145,7 +163,7 @@ def chat():
             return _balasan(teks, "intent", intent, skor, sumber, " ".join(c for c in (catatan, cat_intent) if c))
 
     try:
-        result = respond(aman, kb, call_gemini if API_KEY else None)
+        result = respond(aman, kb, call_llm if API_KEY else None)
     except LLMError as exc:
         # Skenario uji 6: LLM mati/key salah -> fallback lokal tetap menjawab, tidak crash.
         log.warning("Gemini gagal (%s); memakai jawaban lokal", exc)

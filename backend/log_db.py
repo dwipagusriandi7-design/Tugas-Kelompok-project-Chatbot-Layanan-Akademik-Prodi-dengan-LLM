@@ -7,6 +7,7 @@ di-masking lagi di sini sebagai lapis kedua). Data lebih tua dari LOG_RETENSI_HA
 import logging
 import os
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 
 from .masking import mask
@@ -38,7 +39,7 @@ def _connect(path: str | None = None) -> sqlite3.Connection:
 
 
 def init_db(path: str | None = None) -> None:
-    with _connect(path) as con:
+    with closing(_connect(path)) as con, con:
         con.execute(_SCHEMA)
     purge_old(path=path)
 
@@ -49,7 +50,7 @@ def log_chat(intent: str, skor: float, route: str = "", pesan: str | None = None
     simpan = SIMPAN_PESAN if simpan_pesan is None else simpan_pesan
     isi = mask(pesan) if (simpan and pesan) else None
     try:
-        with _connect(path) as con:
+        with closing(_connect(path)) as con, con:
             con.execute(_SCHEMA)
             con.execute(
                 "INSERT INTO chat_log (waktu, intent, skor, route, pesan_masked) VALUES (?,?,?,?,?)",
@@ -65,7 +66,7 @@ def purge_old(days: int | None = None, path: str | None = None) -> int:
     days = RETENSI_HARI if days is None else days
     batas = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
     try:
-        with _connect(path) as con:
+        with closing(_connect(path)) as con, con:
             con.execute(_SCHEMA)
             return con.execute("DELETE FROM chat_log WHERE waktu < ?", (batas,)).rowcount
     except sqlite3.Error as exc:
