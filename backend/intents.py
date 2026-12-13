@@ -1,4 +1,7 @@
-"""Pemuat intents.json (disusun Data Engineer): {intent: {"contoh": [...], "respons": "..." | [...]}}.
+"""Pemuat intents.json (disusun Data Engineer). Dua bentuk diterima:
+  panduan   : {intent: {"contoh": [...], "respons": "..." | [...]}}
+  Data Eng. : {"intents": {intent: {"patterns": [...], "responses": [...]}}}
+Intent tanpa respons terisi dilewati (dengan peringatan), supaya jawaban kosong tidak pernah dikirim ke pengguna.
 
 Kolom opsional per intent: "sumber" (tautan resmi) dan "diperbarui" (tanggal pembaruan informasi),
 sesuai ketentuan etika panduan (jawaban dari sumber resmi, dengan tanggal pembaruan).
@@ -29,20 +32,25 @@ def load_intents(path: str | None = None) -> dict[str, dict]:
     if not p.exists():
         return {}
     try:
-        raw = json.loads(p.read_text(encoding="utf-8"))
+        raw = json.loads(p.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as exc:
         log.warning("intents.json tidak terbaca (%s); dilewati", exc)
         return {}
     if not isinstance(raw, dict):
         log.warning("intents.json harus berupa objek {intent: {...}}; dilewati")
         return {}
-    hasil = {}
+    if isinstance(raw.get("intents"), dict):          # bentuk Data Engineer
+        raw = raw["intents"]
+    hasil, kosong = {}, []
     for nama, isi in raw.items():
-        teks = _respons(isi.get("respons")) if isinstance(isi, dict) else None
+        isi = isi if isinstance(isi, dict) else {}
+        teks = _respons(isi.get("respons", isi.get("responses")))
         if teks is None:
-            log.warning("intent %r dilewati: tidak punya 'respons' yang valid", nama)
+            kosong.append(nama)
             continue
         hasil[nama] = {"respons": teks, "sumber": isi.get("sumber"), "diperbarui": isi.get("diperbarui")}
+    if kosong:
+        log.warning("%d intent dilewati karena respons kosong: %s", len(kosong), ", ".join(kosong))
     return hasil
 
 

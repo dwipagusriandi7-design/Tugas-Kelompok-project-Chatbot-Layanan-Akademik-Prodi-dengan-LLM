@@ -42,3 +42,18 @@ def test_intent_tanpa_respons_dilewati(tmp_path):
 
 def test_intent_tidak_ada():
     assert jawaban_intent({}, "krs") is None
+
+
+def test_format_data_engineer_dan_respons_kosong(tmp_path):
+    p = _tulis(tmp_path, {"intents": {
+        "krs": {"patterns": ["cara isi krs"], "responses": ["KRS diisi di portal."]},
+        "khs": {"patterns": ["khs cek dmn"], "responses": []},
+    }})
+    d = load_intents(p)
+    assert set(d) == {"krs"} and jawaban_intent(d, "krs")[0] == "KRS diisi di portal."
+
+
+def test_berkas_dengan_bom_terbaca(tmp_path):
+    p = tmp_path / "intents.json"
+    p.write_bytes(b"\xef\xbb\xbf" + json.dumps({"intents": {"krs": {"patterns": ["x"], "responses": ["Isi."]}}}).encode("utf-8"))
+    assert set(load_intents(str(p))) == {"krs"}

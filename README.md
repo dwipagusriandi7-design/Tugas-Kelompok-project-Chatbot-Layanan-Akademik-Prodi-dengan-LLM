@@ -150,8 +150,9 @@ Perilaku penting:
 - **Pesan lebih dari 2.000 karakter** dipotong, dan `catatan` memberi tahu pengguna.
 - **LLM tidak tersedia** (key salah, jaringan mati): chatbot tetap menjawab dari data lokal dan mengisi `catatan`; tidak ada HTTP 502. Percobaan ulang ke Gemini membuat jawaban pada kasus ini bisa terlambat beberapa detik.
 - **Kata kunci sensitif** (keuangan pribadi, kesehatan mental, pelecehan; daftar `KATA_SENSITIF` di `backend/main.py`) dijawab dengan arahan ke admin atau layanan konseling. Daftar ini masih draf dan perlu disetujui Ketua/QA.
-- **Model klasifikasi** (`backend/intent_model.py`, fungsi `classify(teks) -> (intent, skor)`) dimuat otomatis bila ada. Bila `classify()` gagal saat dipakai, chatbot tetap menjawab dari pipeline.
-- **Jawaban dari `intents.json`** (opsional): set `JAWABAN_DARI_INTENT=1`. Format: `{"krs": {"contoh": [...], "respons": "..." atau ["...", "..."], "sumber": "https://...", "diperbarui": "7 Des 2026"}}`; `sumber` dan `diperbarui` opsional. Intent `fallback` dijawab dengan arahan ke admin; intent yang tidak ada di berkas jatuh ke pipeline.
+- **Penyedia LLM:** `LLM_PROVIDER=gemini` (bawaan) atau `groq` (kunci `GROQ_API_KEY`). Keduanya memakai fallback lokal yang sama bila gagal.
+- **Model klasifikasi intent:** `backend/intent_model.py` memuat model Model Engineer dari `model_engineer/` (metode `INTENT_METHOD`, bawaan `logreg`). Berkas model `*.joblib` **tidak di-commit** (diabaikan git dan bergantung pada versi scikit-learn), jadi setiap komputer melatihnya sendiri: `python model_engineer/train.py`. Bila model belum dilatih, aplikasi tetap jalan dan `intent` sama dengan `route`; `GET /api/health` menampilkan `intent_model: true/false`. Bila `classify()` gagal saat dipakai, chatbot tetap menjawab dari pipeline.
+- **Jawaban dari `intents.json`** (opsional): set `JAWABAN_DARI_INTENT=1`. Format panduan: `{"krs": {"contoh": [...], "respons": "..." atau ["...", "..."], "sumber": "https://...", "diperbarui": "7 Des 2026"}}`; format Data Engineer `{"intents": {"krs": {"patterns": [...], "responses": [...]}}}` juga diterima. `sumber` dan `diperbarui` opsional; intent dengan respons kosong dilewati. Intent `fallback` dijawab dengan arahan ke admin; intent yang tidak ada di berkas jatuh ke pipeline.
 
 ### Privasi dan log
 - **Masking** (`backend/masking.py`) dijalankan **sebelum** pesan diklasifikasi, dikirim ke LLM, atau disimpan. Yang disamarkan menjadi `********`: deretan 8 sampai 10 digit tanpa spasi (NIM), nomor HP Indonesia (08..., +628..., 628...), dan alamat email.
@@ -161,7 +162,7 @@ Perilaku penting:
 - **LLM pihak ketiga:** bila `GEMINI_API_KEY` diisi, pesan (yang sudah disamarkan) dikirim ke Google Gemini. Hal ini diberitahukan kepada pengguna di spanduk antarmuka.
 - `*.db` diabaikan oleh `.gitignore`; jangan pernah meng-commit file log atau `.env`.
 
-Variabel `.env` tambahan: `LOG_DB_PATH`, `LOG_RETENSI_HARI`, `LOG_SIMPAN_PESAN`, `INTENTS_PATH`, `JAWABAN_DARI_INTENT`, `CORS_ORIGINS`, `PORT` (lihat `.env.example`).
+Variabel `.env` tambahan: `LLM_PROVIDER`, `GROQ_API_KEY`, `GROQ_MODEL`, `LOG_DB_PATH`, `LOG_RETENSI_HARI`, `LOG_SIMPAN_PESAN`, `INTENTS_PATH`, `JAWABAN_DARI_INTENT`, `INTENT_METHOD`, `CORS_ORIGINS`, `PORT` (lihat `.env.example`).
 
 Memeriksa isi log:
 ```powershell
@@ -185,7 +186,7 @@ Peringatan `DeprecationWarning` dari pustaka Sastrawi bisa diabaikan (`-W ignore
 | 6 | API LLM mati | `test_6_llm_mati_fallback_lokal` | Memastikan jalur LLM benar-benar dicoba, lalu fallback lokal menjawab |
 
 ### Keterbatasan yang diketahui
-- `intent` sementara sama dengan `route` sampai `backend/intent_model.py` (Model Engineer) tersedia.
+- `intent` sementara sama dengan `route` bila model belum dilatih. Nama intent model (`model_engineer/data/intents.json`) harus sama dengan kunci di `data/intents.json` (Data Engineer) agar `JAWABAN_DARI_INTENT=1` berfungsi.
 - Pola masking tidak mengenali NIM bertanda baca atau berspasi.
 - Tes otomatis memakai LLM tiruan; uji dengan Gemini sungguhan dilakukan manual.
 - Server pengembangan Flask tidak untuk produksi.

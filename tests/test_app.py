@@ -94,7 +94,7 @@ def test_6_llm_mati_fallback_lokal(env):
         raise LLMError("key salah")
 
     mp.setattr(main, "API_KEY", "salah")
-    mp.setattr(main, "call_gemini", mati)
+    mp.setattr(main, "call_llm", mati)
     r = c.post("/chat", json={"message": "Bagaimana skema penilaian seminar hasil?"})
     assert panggilan["n"] >= 1, "tes ini hanya bermakna bila jalur LLM benar-benar dicoba"
     assert r.status_code == 200 and r.get_json()["answer"]
@@ -163,3 +163,22 @@ def test_12_alamat_tak_dikenal_json(env):
     r = c.get("/tidak-ada")
     assert r.status_code == 404 and "detail" in r.get_json()
     assert c.get("/chat").status_code == 405
+
+
+def test_13_provider_groq_gagal_tetap_fallback(env):
+    from backend import groq_rest
+    c, _, mp = env
+
+    def gagal(*a, **k):
+        raise groq_rest.GroqRestError("HTTP 401")
+
+    mp.setattr(groq_rest, "generate", gagal)
+    mp.setattr(main, "PROVIDER", "groq")
+    mp.setattr(main, "API_KEY", "salah")
+    r = c.post("/chat", json={"message": "Bagaimana skema penilaian seminar hasil?"})
+    assert r.status_code == 200 and "LLM tidak tersedia" in r.get_json()["catatan"]
+
+
+def test_14_health_memuat_penyedia_llm(env):
+    h = env[0].get("/api/health").get_json()
+    assert h["llm_provider"] in ("gemini", "groq") and "intent_model" in h

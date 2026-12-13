@@ -57,3 +57,14 @@ def test_retensi_menghapus_data_lama(tmp_path):
     con.commit(); con.close()
     assert purge_old(days=30, path=db) == 1
     assert sqlite3.connect(db).execute("SELECT COUNT(*) FROM chat_log").fetchone()[0] == 1
+
+
+def test_berkas_log_bisa_dihapus_setelah_dipakai(tmp_path):
+    # Windows menolak menghapus berkas yang masih dibuka; koneksi harus sudah ditutup
+    import os
+    db = str(tmp_path / "t.db")
+    init_db(db)
+    log_chat("krs", 0.8, "faq", pesan="halo", path=db, simpan_pesan=True)
+    purge_old(days=30, path=db)
+    os.remove(db)
+    assert not os.path.exists(db)
