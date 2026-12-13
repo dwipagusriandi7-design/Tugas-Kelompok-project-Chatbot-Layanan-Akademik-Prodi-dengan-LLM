@@ -1,0 +1,142 @@
+{
+  "jadwal": [
+    "bagaimana melihat jadwal kuliah",
+    "jadwal perkuliahan semester ini di mana",
+    "tolong beri informasi jadwal kelas",
+    "kapan jadwal kuliah dimulai",
+    "cara mengecek jadwal mata kuliah",
+    "jadwal kuliah hari senin apa saja",
+    "dimana saya bisa melihat jadwal akademik",
+    "jadwal kelas saya belum muncul"
+  ],
+  "krs": [
+    "bagaimana cara mengisi KRS",
+    "cara mengambil mata kuliah di KRS",
+    "KRS saya belum disetujui dosen PA",
+    "kapan periode pengisian KRS",
+    "tolong jelaskan prosedur pengisian kartu rencana studi",
+    "min krs semester ini kapan",
+    "cara memperbaiki KRS yang salah",
+    "portal KRS tidak bisa dibuka"
+  ],
+  "ukt": [
+    "bagaimana cara membayar UKT",
+    "kapan batas pembayaran uang kuliah tunggal",
+    "apakah ada keringanan UKT",
+    "cara mengajukan penundaan pembayaran UKT",
+    "informasi biaya kuliah semester ini",
+    "ukt saya belum terbayar bagaimana",
+    "syarat pengajuan cicilan UKT",
+    "di mana melihat tagihan UKT"
+  ],
+  "cuti": [
+    "bagaimana prosedur cuti akademik",
+    "cara mengajukan cuti kuliah",
+    "apa saja syarat cuti semester",
+    "berapa lama mahasiswa boleh cuti",
+    "saya ingin mengambil cuti kuliah",
+    "formulir pengajuan cuti ada di mana",
+    "kapan batas pengajuan cuti akademik",
+    "apakah cuti harus mendapat persetujuan"
+  ],
+  "skripsi": [
+    "apa syarat seminar proposal skripsi",
+    "bagaimana prosedur pendaftaran sidang skripsi",
+    "cara menentukan dosen pembimbing tugas akhir",
+    "kapan jadwal seminar proposal",
+    "apa persyaratan ujian komprehensif",
+    "bagaimana mengurus surat tugas akhir",
+    "panduan penulisan skripsi dapat dilihat di mana",
+    "syarat mendaftar sidang akhir apa saja"
+  ],
+  "beasiswa": [
+    "informasi beasiswa untuk mahasiswa",
+    "apa syarat mendaftar beasiswa",
+    "kapan pendaftaran KIP Kuliah dibuka",
+    "bagaimana cara mengajukan beasiswa prestasi",
+    "di mana melihat pengumuman beasiswa",
+    "apakah tersedia beasiswa untuk semester ini",
+    "dokumen apa untuk pendaftaran beasiswa",
+    "bagaimana proses seleksi beasiswa kampus"
+  ],
+  "transkrip": [
+    "bagaimana cara mendapatkan transkrip nilai",
+    "cara mencetak KHS semester lalu",
+    "di mana mengurus legalisir transkrip",
+    "permintaan transkrip akademik bagaimana",
+    "nilai saya belum muncul di KHS",
+    "apa syarat mengambil transkrip nilai",
+    "bagaimana melihat hasil studi semester",
+    "cara meminta salinan transkrip"
+  ],
+  "kontak": [
+    "bagaimana menghubungi admin program studi",
+    "apa alamat email admin prodi",
+    "nomor kontak tata usaha informatika berapa",
+    "di mana lokasi kantor prodi",
+    "jam layanan administrasi prodi kapan",
+    "bagaimana cara menemui admin akademik",
+    "kontak resmi program studi apa",
+    "siapa yang bisa dihubungi untuk layanan akademik"
+  ],
+  "salam": [
+    "halo",
+    "selamat pagi admin",
+    "assalamualaikum",
+    "hai min",
+    "selamat siang",
+    "permisi",
+    "selamat sore",
+    "halo chatbot"
+  ],
+  "terima_kasih": [
+    "terima kasih atas informasinya",
+    "makasih banyak min",
+    "baik terima kasih",
+    "thanks sudah membantu",
+    "terima kasih jawabannya",
+    "oke makasih",
+    "sangat membantu terima kasih",
+    "makasih infonya"
+  ],
+  "wisuda": [
+    "bagaimana prosedur pendaftaran wisuda",
+    "kapan jadwal pelaksanaan wisuda",
+    "apa syarat mengikuti wisuda",
+    "cara mendaftar wisuda secara online",
+    "dokumen untuk pendaftaran wisuda apa saja",
+    "di mana melihat pengumuman wisuda",
+    "bagaimana proses pengambilan ijazah setelah wisuda",
+    "batas akhir pendaftaran wisuda kapan"
+  ],
+  "pkl": [
+    "bagaimana prosedur pengajuan PKL",
+    "apa syarat mengikuti praktik kerja lapangan",
+    "bagaimana mencari tempat magang untuk PKL",
+    "kapan pendaftaran PKL dibuka",
+    "siapa dosen koordinator PKL",
+    "apa saja berkas pengajuan magang",
+    "bagaimana mengurus surat pengantar PKL",
+    "panduan pelaksanaan PKL ada di mana"
+  ],
+  "surat_aktif": [
+    "bagaimana cara membuat surat aktif kuliah",
+    "saya membutuhkan surat keterangan mahasiswa aktif",
+    "apa syarat mengurus surat aktif kuliah",
+    "di mana mengajukan surat keterangan aktif",
+    "berapa lama proses pembuatan surat aktif",
+    "cara meminta surat masih terdaftar sebagai mahasiswa",
+    "surat aktif kuliah untuk beasiswa bagaimana",
+    "siapa yang menerbitkan surat keterangan aktif"
+  ],
+  "perwalian": [
+    "bagaimana proses perwalian akademik",
+    "kapan jadwal konsultasi dengan dosen PA",
+    "cara menghubungi pembimbing akademik",
+    "apa yang dibahas saat perwalian",
+    "dosen wali saya belum menyetujui KRS",
+    "bagaimana mengajukan konsultasi akademik",
+    "perwalian semester ini dilakukan kapan",
+    "apa fungsi dosen pembimbing akademik"
+  ]
+}

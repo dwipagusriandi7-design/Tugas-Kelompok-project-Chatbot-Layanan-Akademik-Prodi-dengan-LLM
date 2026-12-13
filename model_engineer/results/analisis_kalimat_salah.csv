@@ -1,0 +1,120 @@
+﻿metode,kalimat,intent_sebenarnya,intent_prediksi
+Baseline Always Fallback,bagaimana cara cek jadwal perkuliahan,jadwal,fallback
+Baseline Always Fallback,jadwal kelas besok bisa dilihat dimana,jadwal,fallback
+Baseline Always Fallback,jadwal mata kuliah saya belum ada,jadwal,fallback
+Baseline Always Fallback,tolong info jadwal semester berjalan,jadwal,fallback
+Baseline Always Fallback,gimana isi kartu rencana studi,krs,fallback
+Baseline Always Fallback,krs belum di acc pembimbing akademik,krs,fallback
+Baseline Always Fallback,kapan buka pengisian krs online,krs,fallback
+Baseline Always Fallback,saya salah pilih mata kuliah di krs,krs,fallback
+Baseline Always Fallback,cara melunasi biaya kuliah,ukt,fallback
+Baseline Always Fallback,batas akhir bayar uang semester kapan,ukt,fallback
+Baseline Always Fallback,minta informasi keringanan biaya pendidikan,ukt,fallback
+Baseline Always Fallback,tagihan ukt bisa dicek lewat mana,ukt,fallback
+Baseline Always Fallback,syarat mengambil cuti satu semester,cuti,fallback
+Baseline Always Fallback,saya mau berhenti kuliah sementara secara resmi,cuti,fallback
+Baseline Always Fallback,pengajuan cuti akademik lewat siapa,cuti,fallback
+Baseline Always Fallback,berapa semester maksimal cuti,cuti,fallback
+Baseline Always Fallback,syarat daftar sempro apa,skripsi,fallback
+Baseline Always Fallback,bagaimana memilih pembimbing tugas akhir,skripsi,fallback
+Baseline Always Fallback,jadwal sidang akhir kapan diumumkan,skripsi,fallback
+Baseline Always Fallback,pedoman penulisan tugas akhir di mana,skripsi,fallback
+Baseline Always Fallback,beasiswa prestasi kampus bagaimana daftarnya,beasiswa,fallback
+Baseline Always Fallback,syarat kip kuliah apa saja,beasiswa,fallback
+Baseline Always Fallback,pengumuman bantuan biaya pendidikan di mana,beasiswa,fallback
+Baseline Always Fallback,dokumen untuk ikut seleksi beasiswa,beasiswa,fallback
+Baseline Always Fallback,minta cetak kartu hasil studi,transkrip,fallback
+Baseline Always Fallback,cara legalisir nilai kuliah,transkrip,fallback
+Baseline Always Fallback,transkrip akademik bisa diminta di mana,transkrip,fallback
+Baseline Always Fallback,nilai semester kemarin mau dilihat,transkrip,fallback
+Baseline Always Fallback,email resmi tata usaha prodi apa,kontak,fallback
+Baseline Always Fallback,bagaimana menghubungi sekretariat informatika,kontak,fallback
+Baseline Always Fallback,alamat kantor administrasi prodi,kontak,fallback
+Baseline Always Fallback,jam buka admin akademik,kontak,fallback
+Baseline Always Fallback,assalamualaikum min,salam,fallback
+Baseline Always Fallback,pagi admin,salam,fallback
+Baseline Always Fallback,permisi kak,salam,fallback
+Baseline Always Fallback,hai chatbot akademik,salam,fallback
+Baseline Always Fallback,makasih ya atas bantuannya,terima_kasih,fallback
+Baseline Always Fallback,terima kasih min,terima_kasih,fallback
+Baseline Always Fallback,"oke baik, thanks",terima_kasih,fallback
+Baseline Always Fallback,informasinya sangat membantu,terima_kasih,fallback
+Baseline Always Fallback,cara daftar acara wisuda,wisuda,fallback
+Baseline Always Fallback,apa berkas untuk ikut wisuda,wisuda,fallback
+Baseline Always Fallback,pengumuman wisuda kapan keluar,wisuda,fallback
+Baseline Always Fallback,bagaimana mengambil ijazah setelah lulus,wisuda,fallback
+Baseline Always Fallback,pengajuan praktik kerja lapangan bagaimana,pkl,fallback
+Baseline Always Fallback,surat pengantar magang dari prodi,pkl,fallback
+Baseline Always Fallback,syarat tempat PKL untuk mahasiswa,pkl,fallback
+Baseline Always Fallback,kapan mulai program magang kampus,pkl,fallback
+Baseline Always Fallback,minta surat keterangan masih kuliah,surat_aktif,fallback
+Baseline Always Fallback,prosedur surat mahasiswa aktif,surat_aktif,fallback
+Baseline Always Fallback,surat aktif untuk persyaratan beasiswa,surat_aktif,fallback
+Baseline Always Fallback,bagaimana memperoleh bukti aktif kuliah,surat_aktif,fallback
+Baseline Always Fallback,jadwal konsultasi dosen wali,perwalian,fallback
+Baseline Always Fallback,cara melakukan bimbingan akademik,perwalian,fallback
+Baseline Always Fallback,dosen PA belum merespons perwalian,perwalian,fallback
+Baseline Always Fallback,apa itu proses perwalian semester,perwalian,fallback
+Rule-Based,batas akhir bayar uang semester kapan,ukt,fallback
+Rule-Based,minta informasi keringanan biaya pendidikan,ukt,fallback
+Rule-Based,saya mau berhenti kuliah sementara secara resmi,cuti,fallback
+Rule-Based,jadwal sidang akhir kapan diumumkan,skripsi,jadwal
+Rule-Based,pengumuman bantuan biaya pendidikan di mana,beasiswa,fallback
+Rule-Based,nilai semester kemarin mau dilihat,transkrip,fallback
+Rule-Based,jam buka admin akademik,kontak,fallback
+Rule-Based,pagi admin,salam,fallback
+Rule-Based,informasinya sangat membantu,terima_kasih,fallback
+Rule-Based,minta surat keterangan masih kuliah,surat_aktif,fallback
+Rule-Based,surat aktif untuk persyaratan beasiswa,surat_aktif,beasiswa
+Rule-Based,bagaimana memperoleh bukti aktif kuliah,surat_aktif,fallback
+Rule-Based,jadwal konsultasi dosen wali,perwalian,jadwal
+Rule-Based,cara melakukan bimbingan akademik,perwalian,fallback
+Rule-Based,jadwal pertandingan sepak bola malam ini,fallback,jadwal
+"TF-IDF + Cosine (word, sebelum)",bagaimana cara cek jadwal perkuliahan,jadwal,ukt
+"TF-IDF + Cosine (word, sebelum)",krs belum di acc pembimbing akademik,krs,perwalian
+"TF-IDF + Cosine (word, sebelum)",batas akhir bayar uang semester kapan,ukt,wisuda
+"TF-IDF + Cosine (word, sebelum)",syarat mengambil cuti satu semester,cuti,transkrip
+"TF-IDF + Cosine (word, sebelum)",saya mau berhenti kuliah sementara secara resmi,cuti,fallback
+"TF-IDF + Cosine (word, sebelum)",syarat daftar sempro apa,skripsi,beasiswa
+"TF-IDF + Cosine (word, sebelum)",pengumuman bantuan biaya pendidikan di mana,beasiswa,wisuda
+"TF-IDF + Cosine (word, sebelum)",dokumen untuk ikut seleksi beasiswa,beasiswa,wisuda
+"TF-IDF + Cosine (word, sebelum)",cara legalisir nilai kuliah,transkrip,fallback
+"TF-IDF + Cosine (word, sebelum)",nilai semester kemarin mau dilihat,transkrip,fallback
+"TF-IDF + Cosine (word, sebelum)",pagi admin,salam,fallback
+"TF-IDF + Cosine (word, sebelum)",syarat tempat PKL untuk mahasiswa,pkl,beasiswa
+"TF-IDF + Cosine (word, sebelum)",kapan mulai program magang kampus,pkl,fallback
+"TF-IDF + Cosine (word, sebelum)",prosedur surat mahasiswa aktif,surat_aktif,fallback
+"TF-IDF + Cosine (word, sebelum)",surat aktif untuk persyaratan beasiswa,surat_aktif,beasiswa
+"TF-IDF + Cosine (word, sebelum)",dosen PA belum merespons perwalian,perwalian,krs
+"TF-IDF + Cosine (word, sebelum)",siapa presiden pertama Indonesia,fallback,pkl
+"TF-IDF + Logistic Regression (word, sebelum)",krs belum di acc pembimbing akademik,krs,perwalian
+"TF-IDF + Logistic Regression (word, sebelum)",batas akhir bayar uang semester kapan,ukt,fallback
+"TF-IDF + Logistic Regression (word, sebelum)",saya mau berhenti kuliah sementara secara resmi,cuti,fallback
+"TF-IDF + Logistic Regression (word, sebelum)",syarat daftar sempro apa,skripsi,fallback
+"TF-IDF + Logistic Regression (word, sebelum)",syarat kip kuliah apa saja,beasiswa,fallback
+"TF-IDF + Logistic Regression (word, sebelum)",pengumuman bantuan biaya pendidikan di mana,beasiswa,fallback
+"TF-IDF + Logistic Regression (word, sebelum)",pagi admin,salam,kontak
+"TF-IDF + Logistic Regression (word, sebelum)",siapa presiden pertama Indonesia,fallback,pkl
+"TF-IDF + Logistic Regression (word, sebelum)",jadwal pertandingan sepak bola malam ini,fallback,jadwal
+"TF-IDF + Cosine (char_wb, sesudah)",batas akhir bayar uang semester kapan,ukt,fallback
+"TF-IDF + Cosine (char_wb, sesudah)",saya mau berhenti kuliah sementara secara resmi,cuti,fallback
+"TF-IDF + Cosine (char_wb, sesudah)",jadwal sidang akhir kapan diumumkan,skripsi,beasiswa
+"TF-IDF + Cosine (char_wb, sesudah)",syarat kip kuliah apa saja,beasiswa,cuti
+"TF-IDF + Cosine (char_wb, sesudah)",pengumuman bantuan biaya pendidikan di mana,beasiswa,wisuda
+"TF-IDF + Cosine (char_wb, sesudah)",nilai semester kemarin mau dilihat,transkrip,fallback
+"TF-IDF + Cosine (char_wb, sesudah)",pagi admin,salam,fallback
+"TF-IDF + Cosine (char_wb, sesudah)",apa berkas untuk ikut wisuda,wisuda,fallback
+"TF-IDF + Cosine (char_wb, sesudah)",kapan mulai program magang kampus,pkl,fallback
+"TF-IDF + Cosine (char_wb, sesudah)",prosedur surat mahasiswa aktif,surat_aktif,fallback
+"TF-IDF + Cosine (char_wb, sesudah)",surat aktif untuk persyaratan beasiswa,surat_aktif,beasiswa
+"TF-IDF + Cosine (char_wb, sesudah)",dosen PA belum merespons perwalian,perwalian,krs
+"TF-IDF + Logistic Regression (char_wb, sesudah)",saya mau berhenti kuliah sementara secara resmi,cuti,fallback
+"TF-IDF + Logistic Regression (char_wb, sesudah)",syarat kip kuliah apa saja,beasiswa,fallback
+"TF-IDF + Logistic Regression (char_wb, sesudah)",pengumuman bantuan biaya pendidikan di mana,beasiswa,fallback
+"TF-IDF + Logistic Regression (char_wb, sesudah)",minta cetak kartu hasil studi,transkrip,krs
+"TF-IDF + Logistic Regression (char_wb, sesudah)",bagaimana menghubungi sekretariat informatika,kontak,fallback
+"TF-IDF + Logistic Regression (char_wb, sesudah)",pagi admin,salam,kontak
+"TF-IDF + Logistic Regression (char_wb, sesudah)",bagaimana mengambil ijazah setelah lulus,wisuda,fallback
+"TF-IDF + Logistic Regression (char_wb, sesudah)",kapan mulai program magang kampus,pkl,kontak
+"TF-IDF + Logistic Regression (char_wb, sesudah)",surat aktif untuk persyaratan beasiswa,surat_aktif,beasiswa
+"TF-IDF + Logistic Regression (char_wb, sesudah)",jadwal pertandingan sepak bola malam ini,fallback,jadwal

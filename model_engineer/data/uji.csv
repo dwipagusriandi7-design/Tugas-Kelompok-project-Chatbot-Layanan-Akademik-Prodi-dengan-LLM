@@ -1,0 +1,69 @@
+﻿kalimat,intent
+bagaimana cara cek jadwal perkuliahan,jadwal
+jadwal kelas besok bisa dilihat dimana,jadwal
+jadwal mata kuliah saya belum ada,jadwal
+tolong info jadwal semester berjalan,jadwal
+gimana isi kartu rencana studi,krs
+krs belum di acc pembimbing akademik,krs
+kapan buka pengisian krs online,krs
+saya salah pilih mata kuliah di krs,krs
+cara melunasi biaya kuliah,ukt
+batas akhir bayar uang semester kapan,ukt
+minta informasi keringanan biaya pendidikan,ukt
+tagihan ukt bisa dicek lewat mana,ukt
+syarat mengambil cuti satu semester,cuti
+saya mau berhenti kuliah sementara secara resmi,cuti
+pengajuan cuti akademik lewat siapa,cuti
+berapa semester maksimal cuti,cuti
+syarat daftar sempro apa,skripsi
+bagaimana memilih pembimbing tugas akhir,skripsi
+jadwal sidang akhir kapan diumumkan,skripsi
+pedoman penulisan tugas akhir di mana,skripsi
+beasiswa prestasi kampus bagaimana daftarnya,beasiswa
+syarat kip kuliah apa saja,beasiswa
+pengumuman bantuan biaya pendidikan di mana,beasiswa
+dokumen untuk ikut seleksi beasiswa,beasiswa
+minta cetak kartu hasil studi,transkrip
+cara legalisir nilai kuliah,transkrip
+transkrip akademik bisa diminta di mana,transkrip
+nilai semester kemarin mau dilihat,transkrip
+email resmi tata usaha prodi apa,kontak
+bagaimana menghubungi sekretariat informatika,kontak
+alamat kantor administrasi prodi,kontak
+jam buka admin akademik,kontak
+assalamualaikum min,salam
+pagi admin,salam
+permisi kak,salam
+hai chatbot akademik,salam
+makasih ya atas bantuannya,terima_kasih
+terima kasih min,terima_kasih
+"oke baik, thanks",terima_kasih
+informasinya sangat membantu,terima_kasih
+cara daftar acara wisuda,wisuda
+apa berkas untuk ikut wisuda,wisuda
+pengumuman wisuda kapan keluar,wisuda
+bagaimana mengambil ijazah setelah lulus,wisuda
+pengajuan praktik kerja lapangan bagaimana,pkl
+surat pengantar magang dari prodi,pkl
+syarat tempat PKL untuk mahasiswa,pkl
+kapan mulai program magang kampus,pkl
+minta surat keterangan masih kuliah,surat_aktif
+prosedur surat mahasiswa aktif,surat_aktif
+surat aktif untuk persyaratan beasiswa,surat_aktif
+bagaimana memperoleh bukti aktif kuliah,surat_aktif
+jadwal konsultasi dosen wali,perwalian
+cara melakukan bimbingan akademik,perwalian
+dosen PA belum merespons perwalian,perwalian
+apa itu proses perwalian semester,perwalian
+berapa harga laptop gaming terbaru,fallback
+rekomendasi tempat makan malam,fallback
+siapa presiden pertama Indonesia,fallback
+bagaimana ramalan cuaca besok,fallback
+buatkan puisi tentang persahabatan,fallback
+cara memperbaiki motor mogok,fallback
+apa resep membuat rendang,fallback
+jadwal pertandingan sepak bola malam ini,fallback
+berapa kurs dolar hari ini,fallback
+cara mengunduh film gratis,fallback
+apa manfaat olahraga berenang,fallback
+tolong hitung 125 dikali 37,fallback
