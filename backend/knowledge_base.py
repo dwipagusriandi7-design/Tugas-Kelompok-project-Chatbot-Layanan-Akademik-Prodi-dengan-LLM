@@ -171,6 +171,17 @@ def _read_sections(path: Path, report: Report):
     ext = path.suffix.lower()
     if ext == ".pdf":
         from pypdf import PdfReader  # import malas: tidak wajib untuk MD/TXT
+        # Metadata cakupan PDF disimpan di sidecar agar bisa diubah tanpa mengedit PDF.
+        # Contoh: nama_dokumen.meta.json berisi {"prodi": "Informatika", "angkatan": 2025}.
+        sidecar = path.with_name(f"{path.stem}.meta.json")
+        meta = {}
+        if sidecar.is_file():
+            try:
+                meta = json.loads(sidecar.read_text(encoding="utf-8"))
+                if not isinstance(meta, dict):
+                    raise ValueError("metadata harus berupa objek JSON")
+            except (json.JSONDecodeError, ValueError) as exc:
+                report.warnings.append(f"{sidecar.name}: metadata tidak valid ({exc})")
         out = []
         for n, page in enumerate(PdfReader(str(path)).pages, 1):
             body = (page.extract_text() or "").strip()
@@ -178,7 +189,7 @@ def _read_sections(path: Path, report: Report):
                 report.warnings.append(f"{path.name} hlm. {n}: tanpa teks (kemungkinan hasil scan, perlu OCR)")
             else:
                 out.append((None, n, body))
-        return {}, out
+        return meta, out
     text = path.read_text(encoding="utf-8", errors="ignore")
     if ext == ".md":
         meta, text = _front_matter(text)
@@ -218,10 +229,17 @@ class KnowledgeBase:
         report.faq_loaded = len(faq_entries)
 
         doc_chunks, doc_texts = [], []
-        for path in sorted(Path(docs_dir).rglob("*")):
+        all_paths = sorted(Path(docs_dir).rglob("*"))
+        pdf_stems = {p.stem.lower() for p in all_paths
+                     if p.is_file() and p.suffix.lower() == ".pdf"}
+        for path in all_paths:
             if not path.is_file() or path.suffix.lower() not in SUPPORTED:
                 continue
             if path.name.lower().startswith(SKIP_PREFIXES):
+                report.files_skipped.append(path.name); continue
+            # Markdown/TXT tetap boleh dipakai untuk korpus lama (mis. demo), tetapi
+            # jika ada PDF dengan nama dasar sama, PDF menjadi sumber indeks tunggal.
+            if path.suffix.lower() != ".pdf" and path.stem.lower() in pdf_stems:
                 report.files_skipped.append(path.name); continue
             report.files_indexed.append(path.name)
             meta, sections = _read_sections(path, report)
