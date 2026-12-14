@@ -40,6 +40,8 @@ EXPANSIONS = {
     "pbo": "pemrograman berbasis objek",
     "jarkom": "jaringan komputer",
     "yudisium": "kelulusan",
+    "unp": "universitas negeri padang",
+    "keilmuan": "keahlian",
 }
 
 _SUFFIXES = ("lah", "kah", "pun", "nya", "kan", "an", "i")

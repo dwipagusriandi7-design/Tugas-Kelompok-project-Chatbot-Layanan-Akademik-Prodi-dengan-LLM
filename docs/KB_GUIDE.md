@@ -32,6 +32,8 @@ Dipakai Lapisan 2 (RAG). Agar retrieval bagus:
   {"prodi": "Informatika", "angkatan": 2025}
   ```
 - PDF diindeks per halaman dan dipotong menjadi chunk. Nomor halaman disimpan sebagai sumber jawaban.
+- Nama topik pada nama file (mis. `data_kurikulum.pdf`) ikut membantu memilih dokumen yang sesuai dengan pertanyaan.
+- Pertanyaan daftar mata kuliah akan memprioritaskan potongan tabel kurikulum yang berisi baris mata kuliah.
 - Markdown/TXT masih didukung untuk korpus lama dan folder demo. Jika ada PDF dengan nama dasar yang sama, hanya PDF yang diindeks agar isinya tidak rangkap.
 - Satu topik per bagian, beri **heading** yang jelas (`## Syarat Seminar Proposal`). Heading ikut diindeks dan ikut dikutip.
 - Tulis istilah lengkap sekaligus singkatannya: "Kartu Rencana Studi (KRS)".
