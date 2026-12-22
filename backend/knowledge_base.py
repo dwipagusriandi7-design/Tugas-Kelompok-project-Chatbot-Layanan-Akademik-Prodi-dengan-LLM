@@ -171,14 +171,32 @@ def _read_sections(path: Path, report: Report):
     ext = path.suffix.lower()
     if ext == ".pdf":
         from pypdf import PdfReader  # import malas: tidak wajib untuk MD/TXT
+        # Metadata cakupan PDF disimpan di sidecar agar bisa diubah tanpa mengedit PDF.
+        # Contoh: nama_dokumen.meta.json berisi {"prodi": "Informatika", "angkatan": 2025}.
+        sidecar = path.with_name(f"{path.stem}.meta.json")
+        meta = {}
+        if sidecar.is_file():
+            try:
+                meta = json.loads(sidecar.read_text(encoding="utf-8"))
+                if not isinstance(meta, dict):
+                    raise ValueError("metadata harus berupa objek JSON")
+            except (json.JSONDecodeError, ValueError) as exc:
+                report.warnings.append(f"{sidecar.name}: metadata tidak valid ({exc})")
+        reader = PdfReader(str(path))
         out = []
-        for n, page in enumerate(PdfReader(str(path)).pages, 1):
-            body = (page.extract_text() or "").strip()
+        title = None
+        for n, page in enumerate(reader.pages, 1):
+            raw = page.extract_text() or ""
+            lines = [line.strip() for line in raw.splitlines() if line.strip()]
+            body = "\n\n".join(lines).strip()
+            if n == 1 and lines:
+                title = lines[0]
             if not body:
                 report.warnings.append(f"{path.name} hlm. {n}: tanpa teks (kemungkinan hasil scan, perlu OCR)")
             else:
-                out.append((None, n, body))
-        return {}, out
+                # Simpan judul sebagai metadata agar ikut tampil pada label sumber.
+                out.append((title, n, body))
+        return meta, out
     text = path.read_text(encoding="utf-8", errors="ignore")
     if ext == ".md":
         meta, text = _front_matter(text)
@@ -218,10 +236,17 @@ class KnowledgeBase:
         report.faq_loaded = len(faq_entries)
 
         doc_chunks, doc_texts = [], []
-        for path in sorted(Path(docs_dir).rglob("*")):
+        all_paths = sorted(Path(docs_dir).rglob("*"))
+        pdf_stems = {p.stem.lower() for p in all_paths
+                     if p.is_file() and p.suffix.lower() == ".pdf"}
+        for path in all_paths:
             if not path.is_file() or path.suffix.lower() not in SUPPORTED:
                 continue
             if path.name.lower().startswith(SKIP_PREFIXES):
+                report.files_skipped.append(path.name); continue
+            # Markdown/TXT tetap boleh dipakai untuk korpus lama (mis. demo), tetapi
+            # jika ada PDF dengan nama dasar sama, PDF menjadi sumber indeks tunggal.
+            if path.suffix.lower() != ".pdf" and path.stem.lower() in pdf_stems:
                 report.files_skipped.append(path.name); continue
             report.files_indexed.append(path.name)
             meta, sections = _read_sections(path, report)
@@ -230,7 +255,11 @@ class KnowledgeBase:
                 for piece in chunk_text(body, max_chars):
                     if PLACEHOLDER.search(piece):
                         report.chunks_placeholder += 1; continue
-                    doc_texts.append(f"{section}\n{piece}" if section else piece)
+                    # Nama berkas/topik ikut diindeks agar kueri domain-spesifik
+                    # (mis. "kurikulum" atau "dosen") mengalahkan teks umum lintas dokumen.
+                    # Konteks nama berkas hanya untuk PDF (korpus asli); korpus MD/demo tetap seperti semula
+                    context = path.stem.replace("_", " ") if path.suffix.lower() == ".pdf" else ""
+                    doc_texts.append(f"{context}\n{piece}" if context else piece)
                     doc_chunks.append({"source": path.name, "section": section, "page": page,
                                        "prodi": prodi, "angkatan": angkatan})
         report.chunks = len(doc_chunks)
@@ -264,16 +293,31 @@ class KnowledgeBase:
         if not self.doc_index:
             return []
         scores = self.doc_index.scores(query)
+        query_terms = set(normalize(query).split())
+        asks_course_list = (
+            "kurikulum" in query_terms and {"mata", "kuliah"}.issubset(query_terms)
+            and bool(query_terms & {"saja", "daftar"}) and "praktikum" not in query_terms
+        )
         hits = []
         for pos in scores.argsort()[::-1]:
-            if scores[pos] <= 0 or len(hits) >= k:
+            if scores[pos] <= 0:
                 break
             m = self.doc_index.metas[pos]
             if not allows(m["prodi"], m["angkatan"], facets):
                 continue
-            hits.append(Hit(text=self._text(pos), source=m["source"], score=float(scores[pos]),
+            # Nama topik pada nama file menjadi sinyal tambahan kecil. Ini membantu
+            # membedakan dokumen spesifik, mis. kurikulum vs. profil prodi.
+            source_terms = set(normalize(Path(m["source"]).stem.replace("_", " ")).split())
+            source_terms -= {"data", "informasi", "prodi", "program", "studi"}
+            boost = config.DOC_SOURCE_BOOST if query_terms & source_terms else 0.0
+            text = self._text(pos)
+            if asks_course_list and "kurikulum" in source_terms:
+                table_rows = len(re.findall(r"(?:^|\s)\d+\s*\|", text))
+                if table_rows >= 3:
+                    boost += config.DOC_LIST_BOOST
+            hits.append(Hit(text=text, source=m["source"], score=float(scores[pos]) + boost,
                             section=m["section"], page=m["page"], prodi=m["prodi"], angkatan=m["angkatan"]))
-        return hits
+        return sorted(hits, key=lambda h: -h.score)[:k]
 
     def facet_options(self) -> tuple[list[str], list[int]]:
         """Prodi dan angkatan yang benar-benar ada di data (untuk pesan klarifikasi)."""
