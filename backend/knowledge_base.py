@@ -257,8 +257,7 @@ class KnowledgeBase:
                         report.chunks_placeholder += 1; continue
                     # Nama berkas/topik ikut diindeks agar kueri domain-spesifik
                     # (mis. "kurikulum" atau "dosen") mengalahkan teks umum lintas dokumen.
-                    # Konteks nama berkas hanya untuk PDF (korpus asli); korpus MD/demo tetap seperti semula
-                    context = path.stem.replace("_", " ") if path.suffix.lower() == ".pdf" else ""
+                    context = path.stem.replace("_", " ")
                     doc_texts.append(f"{context}\n{piece}" if context else piece)
                     doc_chunks.append({"source": path.name, "section": section, "page": page,
                                        "prodi": prodi, "angkatan": angkatan})
