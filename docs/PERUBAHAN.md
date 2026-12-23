@@ -89,3 +89,9 @@ Pertanyaan -> deteksi prodi/angkatan -> [ambigu: minta klarifikasi | angkatan ta
 - `backend/intent_model.py` (Model Engineer) dimuat otomatis bila ada; galat di dalam berkas itu tidak disembunyikan, tetapi `classify()` yang gagal saat dipakai tidak mematikan chatbot.
 - Tes baru: `test_masking_logdb.py`, `test_app.py`, `test_intents.py`.
 - Jalankan: `python -m backend.main` (atau `python -m flask --app backend.main run --debug --port 8000`).
+
+## Log : 22/12/2026 Pengadaan KB berupa PDF dan penyetelan pencarian
+- `backend/knowledge_base.py`: PDF dibaca per halaman dan disimpan nomor halamannya; metadata cakupan dari sidecar .meta.json; PDF menggantikan MD/TXT yang senama; nama berkas ikut diindeks sebagai konteks (hanya untuk PDF); skor mendapat tambahan kecil bila kata kueri cocok dengan nama berkas (`DOC_SOURCE_BOOST`) dan untuk pertanyaan daftar mata kuliah (`DOC_LIST_BOOST`).
+- `data/dokumen/*.pdf` dan `*.meta.json`: PDF dibuat dari transkripsi Markdown (*.md) di folder yang sama; bila isi berubah, perbarui keduanya.
+- `backend/config.py`, `backend/preprocess.py`: variabel boost baru; singkatan "unp" dan "keilmuan".
+- Catatan: nilai boost dan aturan pertanyaan daftar mata kuliah disetel dengan 13 pertanyaan evaluasi Data Engineer; ukur ulang dengan pertanyaan baru sebelum dianggap umum.
