@@ -250,6 +250,15 @@ Indeks dibangun otomatis saat server start (tidak ada file indeks yang perlu di-
 ```powershell
 python -m backend.ingest
 ```
+Dokumen resmi diletakkan di `data/dokumen/` dalam format PDF yang teksnya bisa diseleksi (PDF hasil scan harus di-OCR dulu).
+Cakupan prodi/angkatan per PDF diatur lewat berkas pendamping dengan nama sama, mis. `data_kurikulum.meta.json: {"prodi": "Informatika", "angkatan": 2025}`.
+Bila ada PDF dan MD/TXT dengan nama dasar yang sama, hanya PDF yang diindeks (isi tidak rangkap).
+Data PDF hanya dipakai pada `KB_MODE=real`. `KB_MODE=demo` memakai korpus fiktif di folder demo/.
+Pengaturan pencarian (opsional di .env): `EXTRACTIVE_THRESHOLD`, `DOC_SOURCE_BOOST`, `DOC_LIST_BOOST`.
+Memeriksa hasil pengindeksan: 
+```powershell
+python -m backend.ingest "(menampilkan berkas yang diindeks, dilewati, dan peringatan)".
+```
 
 ## Pengujian
 ```powershell

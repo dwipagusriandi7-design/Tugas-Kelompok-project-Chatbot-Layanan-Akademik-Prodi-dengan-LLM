@@ -1,44 +1,179 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Asisten Akademik Prodi</title>
-  <!-- Tampilan berbasis uiCookies Chat UI (AI Assistant), gratis; lisensi: https://uicookies.com/license/ -->
-  <link rel="stylesheet" href="style.css">
+  <title>Layanan Akademik Prodi Informatika UNP</title>
+  <meta name="description" content="Chatbot layanan akademik Program Studi S1 Informatika, Universitas Negeri Padang.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <!-- Kerangka tampilan: template "Sensai" (Themelock). Font Inter dan Outfit disertakan lokal (lisensi OFL). -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/bootstrap.css">
+  <link rel="stylesheet" href="assets/css/color.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/chat.css">
 </head>
 <body>
-<main>
-<div class="ai" data-assistant>
-  <div class="ai-head">
-    <span class="ai-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></span>
-    <h2 id="ai-title">Asisten Akademik Prodi</h2>
-    <p>Chatbot layanan akademik</p>
-  </div>
-  <p class="ai-banner" role="note"><strong>Anda berbicara dengan chatbot, bukan admin prodi.</strong> Jangan menulis NIM, nomor HP, atau data pribadi lain. Pesan dapat diproses layanan LLM pihak ketiga. Untuk urusan pribadi, hubungi admin prodi.</p>
-  <div class="ai-log" role="log" aria-live="polite" aria-labelledby="ai-title" tabindex="0" data-log>
-    <div class="ai-empty" data-empty>
-      <h3>Halo! Apa yang ingin Anda tanyakan tentang layanan akademik?</h3>
-      <div class="ai-cards" role="group" aria-label="Contoh pertanyaan">
-        <button class="ai-card" type="button" data-prompt><b>Bagaimana cara mengisi KRS?</b><span>Pengisian dan persetujuan dosen PA</span></button>
-        <button class="ai-card" type="button" data-prompt><b>Bagaimana cara mengajukan cuti akademik?</b><span>Syarat dan prosedur cuti</span></button>
-        <button class="ai-card" type="button" data-prompt><b>Apa saja info beasiswa yang tersedia?</b><span>Jenis dan cara mendaftar</span></button>
-        <button class="ai-card" type="button" data-prompt><b>Bagaimana cara meminta surat aktif kuliah?</b><span>Prosedur permintaan surat</span></button>
+<div class="boxed_wrapper">
+
+  <header class="main-header header-style-one">
+    <div class="header-lower">
+      <div class="auto-container">
+        <div class="outer-box">
+          <div class="logo-box">
+            <a class="brand" href="#top">
+              <img src="assets/images/logo-unp.png" alt="Logo Universitas Negeri Padang" width="52" height="52">
+              <span class="brand-text">
+                <span class="brand-title">Layanan Akademik Prodi Informatika UNP</span>
+                <span class="brand-sub">Fakultas Teknik, Universitas Negeri Padang</span>
+              </span>
+            </a>
+          </div>
+          <div class="menu-right-content">
+            <a class="theme-btn btn-one" href="#panduan">Panduan</a>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-  <form class="ai-composer" data-composer>
-    <label class="sr-only" for="ai-input">Tulis pertanyaan</label>
-    <textarea id="ai-input" rows="1" maxlength="2000" placeholder="Tulis pertanyaan akademik..." aria-describedby="ai-count" data-input></textarea>
-    <button class="ai-send" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="sr-only">Kirim</span></button>
-  </form>
-  <p class="ai-count" id="ai-count" data-count>0 / 2000</p>
-  <p class="ai-note">Chatbot dapat keliru. Verifikasi informasi penting melalui kanal resmi prodi.<span data-updated></span></p>
-  <p class="sr-only" role="status" data-status></p>
-  <template data-tpl="user"><div class="ai-user"><p class="sr-only">Anda, <time data-time></time></p><p class="ai-bubble" data-text></p></div></template>
-  <template data-tpl="bot"><div class="ai-bot" data-bot><span class="ai-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg></span><div><p class="ai-who">Asisten Akademik <time data-time></time></p><p class="ai-thinking" data-thinking hidden><span class="ai-dots" aria-hidden="true"><i></i><i></i><i></i></span>Sedang mencari informasi</p><div class="ai-answer" data-answer></div><div class="ai-meta" data-meta></div></div></div></template>
+  </header>
+
+  <main id="top">
+    <section class="chat-hero">
+      <div class="auto-container">
+        <div class="row align-items-center">
+
+          <div class="col-lg-5 col-md-12 intro-col order-2 order-lg-1">
+            <span class="eyebrow">Chatbot layanan akademik</span>
+            <h1>Tanyakan <span class="accent">layanan akademik</span> program studi</h1>
+            <p class="lead-text">Jawaban disusun dari dokumen resmi program studi dan selalu disertai sumbernya. Untuk urusan pribadi atau hal di luar cakupan, hubungi admin prodi.</p>
+            <ul class="steps">
+              <li><span class="step-no">1</span><span>Tulis pertanyaan, atau pilih contoh pertanyaan di panel percakapan.</span></li>
+              <li><span class="step-no">2</span><span>Sebutkan program studi dan angkatan bila pertanyaan menyangkut mata kuliah atau jadwal.</span></li>
+              <li><span class="step-no">3</span><span>Periksa sumber di bawah jawaban, dan verifikasi informasi penting melalui kanal resmi prodi.</span></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7 col-md-12 order-1 order-lg-2">
+            <section class="chat-card" data-assistant aria-labelledby="chat-title">
+              <div class="chat-head">
+                <img src="assets/images/logo-unp.png" alt="" width="40" height="40">
+                <div class="chat-head-text">
+                  <h2 id="chat-title">Tanya jawab</h2>
+                  <p>Chatbot layanan akademik</p>
+                </div>
+                <button type="button" class="ghost-btn" data-reset>Percakapan baru</button>
+              </div>
+
+              <p class="chat-notice" role="note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <span><strong>Anda berbicara dengan chatbot, bukan admin prodi.</strong> Jangan menulis NIM, nomor HP, atau data pribadi lain. Pesan dapat diproses layanan LLM pihak ketiga.</span>
+              </p>
+
+              <div class="chat-log" role="log" aria-live="polite" aria-labelledby="chat-title" tabindex="0" data-log>
+                <div class="chat-empty" data-empty>
+                  <h3>Halo, ada yang bisa dibantu?</h3>
+                  <p>Pilih salah satu contoh di bawah, atau tulis pertanyaan Anda sendiri.</p>
+                  <div class="chip-list" role="group" aria-label="Contoh pertanyaan">
+                    <button type="button" class="chip" data-prompt>Apa saja mata kuliah dalam kurikulum Informatika UNP?</button>
+                    <button type="button" class="chip" data-prompt>Bagaimana cara mahasiswa mengetahui informasi nilai dan hasil studi?</button>
+                    <button type="button" class="chip" data-prompt>Berapa SKS mata kuliah Tugas Akhir atau Skripsi?</button>
+                    <button type="button" class="chip" data-prompt>Bagaimana informasi pengisian KRS dan akses KHS mahasiswa?</button>
+                  </div>
+                </div>
+              </div>
+
+              <form class="chat-composer" data-composer>
+                <label class="sr-only" for="chat-input">Tulis pertanyaan</label>
+                <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Tulis pertanyaan akademik..." aria-describedby="chat-count" data-input></textarea>
+                <button class="send-btn" type="submit" aria-label="Kirim">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+              </form>
+              <p class="chat-count" id="chat-count" data-count>0 / 2000</p>
+              <p class="chat-foot">Chatbot dapat keliru. Verifikasi informasi penting melalui kanal resmi prodi.<span data-updated></span></p>
+              <p class="sr-only" role="status" data-status></p>
+
+              <template data-tpl="user"><div class="msg msg-user"><p class="sr-only">Anda, <time data-time></time></p><p class="bubble" data-text></p></div></template>
+              <template data-tpl="bot"><div class="msg msg-bot" data-bot><img class="avatar" src="assets/images/logo-unp.png" alt="" width="32" height="32"><div class="msg-body"><p class="who">Chatbot prodi <time data-time></time></p><p class="thinking" data-thinking hidden><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Sedang mencari informasi</p><div class="bubble" data-answer></div><div class="meta" data-meta></div></div></div></template>
+            </section>
+            <noscript><p class="chat-foot">Aktifkan JavaScript pada peramban untuk memakai chatbot.</p></noscript>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section" id="panduan">
+      <div class="auto-container">
+        <div class="section-head">
+          <span class="eyebrow">Panduan</span>
+          <h2>Yang perlu diketahui sebelum bertanya</h2>
+        </div>
+        <div class="row">
+          <div class="col-lg-4 col-md-6 col-sm-12 info-col">
+            <div class="info-card">
+              <h3>Topik yang dijawab</h3>
+              <p>Profil dan kurikulum prodi, jadwal dan kalender akademik, pengisian KRS, akses KHS dan nilai, praktikum, magang, tugas akhir, daftar dosen, serta informasi administrasi akademik.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-sm-12 info-col">
+            <div class="info-card">
+              <h3>Cara bertanya</h3>
+              <p>Gunakan kalimat lengkap dan sebutkan program studi serta angkatan bila perlu. Jika informasinya tidak ditemukan di dokumen resmi, chatbot akan menyarankan untuk menghubungi admin prodi.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-sm-12 info-col" id="privasi">
+            <div class="info-card">
+              <h3>Privasi dan data</h3>
+              <p>NIM dan nomor HP disamarkan sebelum diproses. Log hanya menyimpan waktu, kategori, dan skor, tanpa isi pesan, dan log lama dihapus setelah 30 hari. Pertanyaan sensitif diarahkan ke manusia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="auto-container">
+      <div class="widget-section">
+        <div class="row clearfix">
+          <div class="col-lg-5 col-md-12 footer-column">
+            <div class="footer-widget logo-widget">
+              <div class="footer-brand">
+                <img src="assets/images/logo-unp.png" alt="Logo Universitas Negeri Padang" width="56" height="56">
+                <span>Program Studi S1 Informatika<br>Fakultas Teknik, Universitas Negeri Padang</span>
+              </div>
+              <p>Proyek Kelompok 3, mata kuliah Artificial Intelligence. Chatbot ini dikembangkan untuk keperluan pembelajaran.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 footer-column">
+            <div class="footer-widget links-widget">
+              <div class="widget-title"><h3>Tautan</h3></div>
+              <ul class="links-list clearfix">
+                <li><a href="#top">Chatbot</a></li>
+                <li><a href="#panduan">Panduan</a></li>
+                <li><a href="#privasi">Privasi dan data</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 footer-column">
+            <div class="footer-widget links-widget">
+              <div class="widget-title"><h3>Catatan</h3></div>
+              <p class="footer-note">Jawaban bersumber dari dokumen resmi program studi dan dapat tertinggal dari pembaruan terbaru. Untuk keputusan penting, hubungi admin prodi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="auto-container">
+        <div class="bottom-inner"><div class="copyright"><p>&copy; 2026 Program Studi S1 Informatika UNP. Proyek mata kuliah Artificial Intelligence.</p></div></div>
+      </div>
+    </div>
+  </footer>
+
 </div>
-</main>
 <script src="script.js"></script>
 </body>
 </html>

@@ -41,7 +41,7 @@ if PROVIDER not in ("gemini", "groq"):
     raise ValueError("LLM_PROVIDER harus 'gemini' atau 'groq'")
 if PROVIDER == "gemini":
     API_KEY = os.getenv("GEMINI_API_KEY") or None
-    MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+    MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 else:
     API_KEY = os.getenv("GROQ_API_KEY") or None
     MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")

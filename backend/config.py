@@ -25,6 +25,8 @@ EXTRACTIVE_THRESHOLD = float(os.getenv("EXTRACTIVE_THRESHOLD", "0.20"))
 FAQ_MIN_COVERAGE = float(os.getenv("FAQ_MIN_COVERAGE", "0.60"))
 TOP_K = int(os.getenv("TOP_K", "4"))
 CHUNK_MAX_CHARS = int(os.getenv("CHUNK_MAX_CHARS", "900"))
+DOC_SOURCE_BOOST = float(os.getenv("DOC_SOURCE_BOOST", "0.08"))
+DOC_LIST_BOOST = float(os.getenv("DOC_LIST_BOOST", "0.15"))
 
 # FAQ berstatus "draft" hanya dipakai bila diaktifkan.
 INCLUDE_DRAFT = os.getenv("INCLUDE_DRAFT_KB", "0") == "1"
